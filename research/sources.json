@@ -1,0 +1,22 @@
+{
+  "repository": "LBEILC/StrongholdAssistant",
+  "commit": "000ae7cb38ad82be3ba597ce9ae503d65450c292",
+  "files": {
+    "bosses.json": "6843b594e03bcc67526af8ff58016875d0cd066f6e9f9ecff70ac4433b05e8d0",
+    "chess_skill_overrides.json": "c1a10220650ea1ab28385ae4a96cb6ab595f9d5b5969c9afc3bad98b152b0493",
+    "covenant_effects.json": "aeff03acf3e39823c0e615510b80cbfef5f1ae1d28f0b45bab007d531b3cc85b",
+    "covenants.json": "67c96a7bdada796c0d335c5a297e7a2acedbfaf6b8cd228400b1c4ddb74f3cbd",
+    "enemies.json": "41cbcc23db7d39d1a59e7bbb6818a3bbf48f60be55caa38e65f59fb1274b790e",
+    "enemy_types.json": "48d555177a4d286ff071c10235f85e6b421eef13ce44a6d5130b72f7e65fc654",
+    "equipment.json": "447f6c604990eca05c7c74a073f3906359e6caeb82b1cc065820a928709aa0e4",
+    "equipment_effects.json": "f72e710fcf9e7edb94e233fe5a18fcb67d3616bd3d6f2b855658aace59a5cb1c",
+    "garrison_maps.json": "654639d1f8c28f23f9b869b5977bd12800ebddbc680ace3652a485cb9eba70df",
+    "garrison_routes.json": "25852b5e2d6a8dc458eec1ea2de6d26892743d4e3204d37ded630ff76ac34ce2",
+    "garrison_spawns.json": "14ad78641311150b123c0230b70eb2de3c617cd1373c9968ad608a65fc1f2e87",
+    "operator_deployment.json": "d2a28983a0cf13fbd34d1e71001ee4e72e90078813408f948ddc9c5f0d60d938",
+    "operator_profiles.json": "db18a9f16b599c8beefe599b2f38e47aa93a1c0dc33600a22951ff6864149e03",
+    "operators.json": "8f2397dc457082036e3e0279ab5058eec1cc0aafa808828951f7d27fe81fcb5b",
+    "round_income.json": "f66ed4148e1e9ca2ae5d81ad875d0754000ef69f7e2e1daf71c8a903e388fa59",
+    "strategies.json": "6d0244f9cb9fa79eabca78b03a5d9da1633b4f0bc99c39279c1fbdb889c6e7fe"
+  }
+}
