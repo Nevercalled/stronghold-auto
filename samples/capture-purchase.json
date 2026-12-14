@@ -1,0 +1,37 @@
+{
+  "game": "recorded-quick-solo-r2",
+  "config": {
+    "mode": "solo",
+    "targets": [
+      "夏栎"
+    ],
+    "budget_ms": 1200,
+    "reserve": 2
+  },
+  "frames": [
+    {
+      "file": "1797249688306575600.png",
+      "own": true,
+      "revision": 1,
+      "remaining_ms": 8000
+    },
+    {
+      "file": "1797250914738342600.png",
+      "own": true,
+      "revision": 1,
+      "remaining_ms": 8000
+    },
+    {
+      "file": "1797251033601146000.png",
+      "own": true,
+      "revision": 1,
+      "remaining_ms": 8000
+    },
+    {
+      "file": "1797251131741832600.png",
+      "own": true,
+      "revision": 1,
+      "remaining_ms": 8000
+    }
+  ]
+}

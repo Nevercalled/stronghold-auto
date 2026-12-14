@@ -1,4 +1,5 @@
 """Check the annotated sample set locally, without any device or network access."""
+import argparse
 import csv
 import hashlib
 from collections import Counter
@@ -7,10 +8,13 @@ from pathlib import Path
 from PIL import Image
 
 root = Path(__file__).resolve().parent.parent
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--only", choices=("frames", "external"))
+args = parser.parse_args()
 seen = set()
 counts = Counter()
-for manifest in ("frames", "external"):
-    with (root / "samples" / f"{manifest}.csv").open() as f:
+for manifest in ([args.only] if args.only else ("frames", "external")):
+    with (root / "samples" / f"{manifest}.csv").open(encoding="utf-8", newline="") as f:
         for row in csv.DictReader(f):
             if manifest == "external":
                 if row["git_blob"] in seen:

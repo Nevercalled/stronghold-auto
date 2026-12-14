@@ -9,7 +9,7 @@ class VisionTest(unittest.TestCase):
     def test_unrelated_image(self):
         with TemporaryDirectory() as folder:
             path = Path(folder) / "blank.png"
-            for size in [(800,360), (1080,1920)]:
+            for size in [(800,360), (1080,1920), (1600,900)]:
                 Image.new("RGB", size).save(path)
                 self.assertEqual(inspect(path), {"page":"unknown"})
 

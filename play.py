@@ -7,7 +7,7 @@ from PIL import Image
 from round_one import Phone, feature
 from shop_screen import scan
 
-SAMPLES = json.loads(Path(__file__).with_name("shop_samples.json").read_text())
+SAMPLES = json.loads(Path(__file__).with_name("shop_samples.json").read_text(encoding="utf-8"))
 
 
 def snapshot(path):
@@ -35,6 +35,11 @@ def shop(labels):
             and any("休息一下" in s for s in labels))
 
 
+def card_id(name):
+    # Keep argv and stdin identical across Windows code pages.
+    return name.encode("utf-8").hex()
+
+
 def decide(first, second, targets, reserve):
     nums, cards, labels = second
     if (not shop(first[2]) or not shop(labels) or first[:2] != second[:2]
@@ -45,10 +50,10 @@ def decide(first, second, targets, reserve):
         lines.append(str(numbers[0]))
         for name, price in zip(names, numbers[2:]):
             if name and not any(c.isspace() for c in name) and price:
-                lines.append(f"{name} {price}")
+                lines.append(f"{card_id(name)} {price}")
             else:
                 lines.append("- 0")
-    result = subprocess.check_output(["build/shop_probe", *targets],
+    result = subprocess.check_output([str(Path(__file__).resolve().parent / "build/shop_probe"), *map(card_id, targets)],
                                      input="\n".join(lines), text=True).strip()
     if not result:
         raise RuntimeError("没有可负担的目标")

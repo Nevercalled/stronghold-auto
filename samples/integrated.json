@@ -1,0 +1,830 @@
+{
+  "source": "synthetic",
+  "config": {
+    "mode": "solo",
+    "reserve": 2,
+    "budget_ms": 1200,
+    "layouts": {
+      "demo": {
+        "capacity": 1,
+        "allow_swap": true,
+        "cells": {
+          "gate": {
+            "terrain": "ground",
+            "facings": {
+              "east": [
+                "main"
+              ],
+              "west": []
+            }
+          }
+        },
+        "needs": {
+          "main": {
+            "front": 1
+          }
+        }
+      }
+    },
+    "integrated": true,
+    "targets": [
+      "新人"
+    ]
+  },
+  "frames": [
+    {
+      "id": 1,
+      "game": "board-demo",
+      "round": 1,
+      "own": true,
+      "page": "shop",
+      "gold": 7,
+      "remaining_ms": 5000,
+      "ready_allowed": true,
+      "board": {
+        "layout": "demo",
+        "revision": 0,
+        "units": [
+          {
+            "id": "a",
+            "cell": null,
+            "priority": 0,
+            "form": "normal",
+            "role": "front",
+            "terrain": "ground",
+            "facing": null
+          }
+        ]
+      },
+      "slots": [
+        {
+          "name": "新人",
+          "cost": 2
+        },
+        "empty",
+        "empty",
+        "empty"
+      ],
+      "revision": 0
+    },
+    {
+      "id": 2,
+      "game": "board-demo",
+      "round": 1,
+      "own": true,
+      "page": "shop",
+      "gold": 7,
+      "remaining_ms": 5000,
+      "ready_allowed": true,
+      "board": {
+        "layout": "demo",
+        "revision": 0,
+        "units": [
+          {
+            "id": "a",
+            "cell": null,
+            "priority": 0,
+            "form": "normal",
+            "role": "front",
+            "terrain": "ground",
+            "facing": null
+          }
+        ]
+      },
+      "slots": [
+        {
+          "name": "新人",
+          "cost": 2
+        },
+        "empty",
+        "empty",
+        "empty"
+      ],
+      "revision": 0
+    },
+    {
+      "id": 3,
+      "game": "board-demo",
+      "round": 1,
+      "own": true,
+      "page": "detail",
+      "gold": 7,
+      "remaining_ms": 5000,
+      "ready_allowed": true,
+      "board": {
+        "layout": "demo",
+        "revision": 0,
+        "units": [
+          {
+            "id": "a",
+            "cell": null,
+            "priority": 0,
+            "form": "normal",
+            "role": "front",
+            "terrain": "ground",
+            "facing": null
+          }
+        ]
+      },
+      "slots": [
+        {
+          "name": "新人",
+          "cost": 2
+        },
+        "empty",
+        "empty",
+        "empty"
+      ],
+      "revision": 0,
+      "detail": {
+        "slot": 0,
+        "name": "新人",
+        "cost": 2
+      }
+    },
+    {
+      "id": 4,
+      "game": "board-demo",
+      "round": 1,
+      "own": true,
+      "page": "shop",
+      "gold": 5,
+      "remaining_ms": 5000,
+      "ready_allowed": true,
+      "board": {
+        "layout": "demo",
+        "revision": 0,
+        "units": [
+          {
+            "id": "a",
+            "cell": null,
+            "priority": 0,
+            "form": "normal",
+            "role": "front",
+            "terrain": "ground",
+            "facing": null
+          }
+        ]
+      },
+      "slots": [
+        "empty",
+        "empty",
+        "empty",
+        "empty"
+      ],
+      "revision": 0
+    },
+    {
+      "id": 5,
+      "game": "board-demo",
+      "round": 1,
+      "own": true,
+      "page": "shop",
+      "gold": 5,
+      "remaining_ms": 5000,
+      "ready_allowed": true,
+      "board": {
+        "layout": "demo",
+        "revision": 0,
+        "units": [
+          {
+            "id": "a",
+            "cell": null,
+            "priority": 0,
+            "form": "normal",
+            "role": "front",
+            "terrain": "ground",
+            "facing": null
+          }
+        ]
+      },
+      "slots": [
+        "empty",
+        "empty",
+        "empty",
+        "empty"
+      ],
+      "revision": 0
+    },
+    {
+      "id": 6,
+      "game": "board-demo",
+      "round": 1,
+      "own": true,
+      "page": "shop",
+      "gold": 5,
+      "remaining_ms": 5000,
+      "ready_allowed": true,
+      "board": {
+        "layout": "demo",
+        "revision": 0,
+        "units": [
+          {
+            "id": "a",
+            "cell": null,
+            "priority": 0,
+            "form": "normal",
+            "role": "front",
+            "terrain": "ground",
+            "facing": null
+          }
+        ]
+      },
+      "slots": [
+        "empty",
+        "empty",
+        "empty",
+        "empty"
+      ],
+      "revision": 0
+    },
+    {
+      "id": 7,
+      "game": "board-demo",
+      "round": 1,
+      "own": true,
+      "page": "shop",
+      "gold": 5,
+      "remaining_ms": 5000,
+      "ready_allowed": true,
+      "board": {
+        "layout": "demo",
+        "revision": 1,
+        "units": [
+          {
+            "id": "a",
+            "cell": "gate",
+            "priority": 0,
+            "form": "normal",
+            "role": "front",
+            "terrain": "ground",
+            "facing": "east"
+          }
+        ]
+      },
+      "slots": [
+        "empty",
+        "empty",
+        "empty",
+        "empty"
+      ],
+      "revision": 0
+    },
+    {
+      "id": 8,
+      "game": "board-demo",
+      "round": 1,
+      "own": true,
+      "page": "shop",
+      "gold": 5,
+      "remaining_ms": 5000,
+      "ready_allowed": true,
+      "board": {
+        "layout": "demo",
+        "revision": 1,
+        "units": [
+          {
+            "id": "a",
+            "cell": "gate",
+            "priority": 0,
+            "form": "normal",
+            "role": "front",
+            "terrain": "ground",
+            "facing": "east"
+          },
+          {
+            "id": "b",
+            "cell": null,
+            "priority": 3,
+            "form": "normal",
+            "role": "front",
+            "terrain": "ground",
+            "facing": null
+          }
+        ]
+      },
+      "slots": [
+        "empty",
+        "empty",
+        "empty",
+        "empty"
+      ],
+      "revision": 0
+    },
+    {
+      "id": 9,
+      "game": "board-demo",
+      "round": 1,
+      "own": true,
+      "page": "shop",
+      "gold": 5,
+      "remaining_ms": 5000,
+      "ready_allowed": true,
+      "board": {
+        "layout": "demo",
+        "revision": 1,
+        "units": [
+          {
+            "id": "a",
+            "cell": "gate",
+            "priority": 0,
+            "form": "normal",
+            "role": "front",
+            "terrain": "ground",
+            "facing": "east"
+          },
+          {
+            "id": "b",
+            "cell": null,
+            "priority": 3,
+            "form": "normal",
+            "role": "front",
+            "terrain": "ground",
+            "facing": null
+          }
+        ]
+      },
+      "slots": [
+        "empty",
+        "empty",
+        "empty",
+        "empty"
+      ],
+      "revision": 0
+    },
+    {
+      "id": 10,
+      "game": "board-demo",
+      "round": 1,
+      "own": true,
+      "page": "shop",
+      "gold": 5,
+      "remaining_ms": 5000,
+      "ready_allowed": true,
+      "board": {
+        "layout": "demo",
+        "revision": 2,
+        "units": [
+          {
+            "id": "a",
+            "cell": null,
+            "priority": 0,
+            "form": "normal",
+            "role": "front",
+            "terrain": "ground",
+            "facing": null
+          },
+          {
+            "id": "b",
+            "cell": "gate",
+            "priority": 3,
+            "form": "normal",
+            "role": "front",
+            "terrain": "ground",
+            "facing": "east"
+          }
+        ],
+        "promotions": [
+          {
+            "legal": true,
+            "unit": "b",
+            "cost": 2,
+            "from": "normal",
+            "to": "elite"
+          }
+        ]
+      },
+      "slots": [
+        "empty",
+        "empty",
+        "empty",
+        "empty"
+      ],
+      "revision": 0
+    },
+    {
+      "id": 11,
+      "game": "board-demo",
+      "round": 1,
+      "own": true,
+      "page": "shop",
+      "gold": 5,
+      "remaining_ms": 5000,
+      "ready_allowed": true,
+      "board": {
+        "layout": "demo",
+        "revision": 2,
+        "units": [
+          {
+            "id": "a",
+            "cell": null,
+            "priority": 0,
+            "form": "normal",
+            "role": "front",
+            "terrain": "ground",
+            "facing": null
+          },
+          {
+            "id": "b",
+            "cell": "gate",
+            "priority": 3,
+            "form": "normal",
+            "role": "front",
+            "terrain": "ground",
+            "facing": "east"
+          }
+        ],
+        "promotions": [
+          {
+            "legal": true,
+            "unit": "b",
+            "cost": 2,
+            "from": "normal",
+            "to": "elite"
+          }
+        ]
+      },
+      "slots": [
+        "empty",
+        "empty",
+        "empty",
+        "empty"
+      ],
+      "revision": 0
+    },
+    {
+      "id": 12,
+      "game": "board-demo",
+      "round": 1,
+      "own": true,
+      "page": "shop",
+      "gold": 5,
+      "remaining_ms": 5000,
+      "ready_allowed": true,
+      "board": {
+        "layout": "demo",
+        "revision": 2,
+        "units": [
+          {
+            "id": "a",
+            "cell": null,
+            "priority": 0,
+            "form": "normal",
+            "role": "front",
+            "terrain": "ground",
+            "facing": null
+          },
+          {
+            "id": "b",
+            "cell": "gate",
+            "priority": 3,
+            "form": "normal",
+            "role": "front",
+            "terrain": "ground",
+            "facing": "east"
+          }
+        ],
+        "promotions": [
+          {
+            "legal": true,
+            "unit": "b",
+            "cost": 2,
+            "from": "normal",
+            "to": "elite"
+          }
+        ]
+      },
+      "slots": [
+        "empty",
+        "empty",
+        "empty",
+        "empty"
+      ],
+      "revision": 0
+    },
+    {
+      "id": 13,
+      "game": "board-demo",
+      "round": 1,
+      "own": true,
+      "page": "shop",
+      "gold": 3,
+      "remaining_ms": 5000,
+      "ready_allowed": true,
+      "board": {
+        "layout": "demo",
+        "revision": 3,
+        "units": [
+          {
+            "id": "a",
+            "cell": null,
+            "priority": 0,
+            "form": "normal",
+            "role": "front",
+            "terrain": "ground",
+            "facing": null
+          },
+          {
+            "id": "b",
+            "cell": "gate",
+            "priority": 3,
+            "form": "elite",
+            "role": "front",
+            "terrain": "ground",
+            "facing": "east"
+          }
+        ]
+      },
+      "slots": [
+        "empty",
+        "empty",
+        "empty",
+        "empty"
+      ],
+      "revision": 0
+    },
+    {
+      "id": 14,
+      "game": "board-demo",
+      "round": 1,
+      "own": true,
+      "page": "shop",
+      "gold": 3,
+      "remaining_ms": 5000,
+      "ready_allowed": true,
+      "board": {
+        "layout": "demo",
+        "revision": 3,
+        "units": [
+          {
+            "id": "a",
+            "cell": null,
+            "priority": 0,
+            "form": "normal",
+            "role": "front",
+            "terrain": "ground",
+            "facing": null
+          },
+          {
+            "id": "b",
+            "cell": "gate",
+            "priority": 3,
+            "form": "elite",
+            "role": "front",
+            "terrain": "ground",
+            "facing": "east"
+          }
+        ]
+      },
+      "slots": [
+        "empty",
+        "empty",
+        "empty",
+        "empty"
+      ],
+      "revision": 0
+    },
+    {
+      "id": 15,
+      "game": "board-demo",
+      "round": 1,
+      "own": true,
+      "page": "shop",
+      "gold": 3,
+      "remaining_ms": 5000,
+      "ready_allowed": true,
+      "board": {
+        "layout": "demo",
+        "revision": 3,
+        "units": [
+          {
+            "id": "a",
+            "cell": null,
+            "priority": 0,
+            "form": "normal",
+            "role": "front",
+            "terrain": "ground",
+            "facing": null
+          },
+          {
+            "id": "b",
+            "cell": "gate",
+            "priority": 3,
+            "form": "elite",
+            "role": "front",
+            "terrain": "ground",
+            "facing": "east"
+          }
+        ]
+      },
+      "slots": [
+        "empty",
+        "empty",
+        "empty",
+        "empty"
+      ],
+      "revision": 0
+    },
+    {
+      "id": 16,
+      "game": "board-demo",
+      "round": 1,
+      "own": true,
+      "page": "shop",
+      "gold": 3,
+      "remaining_ms": 5000,
+      "ready_allowed": true,
+      "board": {
+        "layout": "demo",
+        "revision": 3,
+        "units": [
+          {
+            "id": "a",
+            "cell": null,
+            "priority": 0,
+            "form": "normal",
+            "role": "front",
+            "terrain": "ground",
+            "facing": null
+          },
+          {
+            "id": "b",
+            "cell": "gate",
+            "priority": 3,
+            "form": "elite",
+            "role": "front",
+            "terrain": "ground",
+            "facing": "east"
+          }
+        ]
+      },
+      "slots": [
+        "empty",
+        "empty",
+        "empty",
+        "empty"
+      ],
+      "revision": 0
+    },
+    {
+      "id": 17,
+      "game": "board-demo",
+      "round": 1,
+      "own": true,
+      "page": "battle",
+      "gold": 5,
+      "remaining_ms": 5000,
+      "ready_allowed": true,
+      "board": {
+        "layout": "demo",
+        "revision": 0,
+        "units": [
+          {
+            "id": "a",
+            "cell": null,
+            "priority": 0,
+            "form": "normal",
+            "role": "front",
+            "terrain": "ground",
+            "facing": null
+          }
+        ]
+      },
+      "slots": [
+        "empty",
+        "empty",
+        "empty",
+        "empty"
+      ],
+      "revision": 0
+    },
+    {
+      "id": 18,
+      "game": "board-demo",
+      "round": 1,
+      "own": true,
+      "page": "defense",
+      "gold": 5,
+      "remaining_ms": 5000,
+      "ready_allowed": true,
+      "board": {
+        "layout": "demo",
+        "revision": 0,
+        "units": [
+          {
+            "id": "a",
+            "cell": null,
+            "priority": 0,
+            "form": "normal",
+            "role": "front",
+            "terrain": "ground",
+            "facing": null
+          }
+        ]
+      },
+      "slots": [
+        "empty",
+        "empty",
+        "empty",
+        "empty"
+      ],
+      "revision": 0
+    },
+    {
+      "id": 19,
+      "game": "board-demo",
+      "round": 2,
+      "own": true,
+      "page": "boss",
+      "gold": 5,
+      "remaining_ms": 5000,
+      "ready_allowed": true,
+      "board": {
+        "layout": "demo",
+        "revision": 0,
+        "units": [
+          {
+            "id": "a",
+            "cell": null,
+            "priority": 0,
+            "form": "normal",
+            "role": "front",
+            "terrain": "ground",
+            "facing": null
+          }
+        ]
+      },
+      "slots": [
+        "empty",
+        "empty",
+        "empty",
+        "empty"
+      ],
+      "revision": 0
+    },
+    {
+      "id": 20,
+      "game": "board-demo",
+      "round": 2,
+      "own": true,
+      "page": "settlement",
+      "gold": 5,
+      "remaining_ms": 5000,
+      "ready_allowed": true,
+      "board": {
+        "layout": "demo",
+        "revision": 0,
+        "units": [
+          {
+            "id": "a",
+            "cell": null,
+            "priority": 0,
+            "form": "normal",
+            "role": "front",
+            "terrain": "ground",
+            "facing": null
+          }
+        ]
+      },
+      "slots": [
+        "empty",
+        "empty",
+        "empty",
+        "empty"
+      ],
+      "revision": 0
+    },
+    {
+      "id": 21,
+      "game": "board-demo",
+      "round": 2,
+      "own": true,
+      "page": "settlement",
+      "gold": 5,
+      "remaining_ms": 5000,
+      "ready_allowed": true,
+      "board": {
+        "layout": "demo",
+        "revision": 0,
+        "units": [
+          {
+            "id": "a",
+            "cell": null,
+            "priority": 0,
+            "form": "normal",
+            "role": "front",
+            "terrain": "ground",
+            "facing": null
+          }
+        ]
+      },
+      "slots": [
+        "empty",
+        "empty",
+        "empty",
+        "empty"
+      ],
+      "revision": 0
+    }
+  ]
+}

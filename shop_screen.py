@@ -1,3 +1,4 @@
+import sys
 import subprocess
 import tempfile
 from pathlib import Path
@@ -24,7 +25,10 @@ def scan(path):
     with tempfile.TemporaryDirectory() as temp:
         sheet = Path(temp)/"digits.png"
         digits.save(sheet)
-        lines = subprocess.check_output(["build/ocr",path,sheet],text=True,timeout=15)
+        root = Path(__file__).resolve().parent
+        command = ([sys.executable, root / "src/win_ocr.py"] if sys.platform == "win32"
+                   else [root / "build/ocr"])
+        lines = subprocess.check_output([*command, path, sheet], encoding="utf-8", timeout=15)
     numbers = [None]*len(centers)
     names = [None]*count
     labels = []
@@ -43,6 +47,5 @@ def scan(path):
 
 
 if __name__ == "__main__":
-    import sys
     for path in sys.argv[1:]:
         print(scan(path))

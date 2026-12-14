@@ -1,0 +1,150 @@
+{
+  "source": "mixed_replay",
+  "name": "quick-solo-first-round",
+  "config": {
+    "mode": "solo",
+    "budget_ms": 1000,
+    "reserve": 0
+  },
+  "plan": [
+    {
+      "action": "purchase",
+      "unit": "角峰"
+    },
+    {
+      "action": "purchase",
+      "unit": "灰喉"
+    },
+    {
+      "action": "deploy",
+      "target": {
+        "unit": "角峰",
+        "bench_slot": "8",
+        "cell": "r2c2",
+        "facing": "east"
+      }
+    },
+    {
+      "action": "deploy",
+      "target": {
+        "unit": "灰喉",
+        "bench_slot": "7",
+        "cell": "r3c1",
+        "facing": "east"
+      }
+    },
+    {
+      "action": "purchase",
+      "unit": "角峰"
+    },
+    {
+      "action": "ready",
+      "requirements": {
+        "r2c2": [
+          "角峰",
+          "east"
+        ],
+        "r3c1": [
+          "灰喉",
+          "east"
+        ]
+      }
+    }
+  ],
+  "frames": [
+    {
+      "file": "1797249498797208500.png",
+      "revision": 1
+    },
+    {
+      "file": "1797249498797208500.png",
+      "revision": 1,
+      "overlay": "repeat"
+    },
+    {
+      "file": "1797249507648090100.png",
+      "revision": 1
+    },
+    {
+      "file": "1797249517126684200.png",
+      "revision": 1
+    },
+    {
+      "file": "1797249517126684200.png",
+      "revision": 1,
+      "overlay": "repeat"
+    },
+    {
+      "file": "1797249517126684200.png",
+      "revision": 1,
+      "overlay": "repeat"
+    },
+    {
+      "file": "1797249524923798400.png",
+      "revision": 1
+    },
+    {
+      "file": "1797249531866888200.png",
+      "revision": 1
+    },
+    {
+      "file": "1797249531866888200.png",
+      "revision": 1,
+      "overlay": "repeat"
+    },
+    {
+      "file": "1797249541552515300.png",
+      "revision": 1
+    },
+    {
+      "file": "1797249551634565300.png",
+      "revision": 1
+    },
+    {
+      "file": "1797249551634565300.png",
+      "revision": 1,
+      "overlay": "repeat"
+    },
+    {
+      "file": "1797249561995853700.png",
+      "revision": 1
+    },
+    {
+      "file": "1797249572191967400.png",
+      "revision": 1
+    },
+    {
+      "file": "1797249572191967400.png",
+      "revision": 1,
+      "overlay": "repeat"
+    },
+    {
+      "file": "1797249572191967400.png",
+      "revision": 1,
+      "overlay": "repeat"
+    },
+    {
+      "file": "1797249585093841900.png",
+      "revision": 1
+    },
+    {
+      "file": "1797249594861966900.png",
+      "revision": 1,
+      "overlay": "coin"
+    },
+    {
+      "file": "1797249594861966900.png",
+      "revision": 1,
+      "overlay": "ready_east"
+    },
+    {
+      "file": "1797249594861966900.png",
+      "revision": 1,
+      "overlay": "ready_east"
+    },
+    {
+      "file": "1797249607763155900.png",
+      "revision": 1
+    }
+  ]
+}

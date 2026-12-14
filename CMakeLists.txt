@@ -12,3 +12,16 @@ endif()
 
 add_executable(shop_probe src/shop_probe.cpp)
 target_link_libraries(shop_probe PRIVATE stronghold)
+
+add_executable(session_probe src/session_probe.cpp)
+target_link_libraries(session_probe PRIVATE stronghold)
+if(BUILD_TESTING)
+    add_executable(session_test tests/session_test.cpp)
+    target_link_libraries(session_test PRIVATE stronghold)
+    add_test(NAME session COMMAND session_test)
+endif()
+
+# Multi-config generators must use the same paths as the replay clients.
+foreach(probe shop_probe session_probe)
+    set_target_properties(${probe} PROPERTIES RUNTIME_OUTPUT_DIRECTORY "$<1:${CMAKE_BINARY_DIR}>")
+endforeach()

@@ -1,4 +1,4 @@
-"""Read-only recognition of the calibrated 20:9 quick simulation screens."""
+"""Read-only recognition of the 16:9 lobby and calibrated 20:9 screens."""
 import json
 from pathlib import Path
 from PIL import Image
@@ -39,10 +39,16 @@ def match(frame, boxes, references):
 
 def inspect(path):
     with Image.open(path) as image:
+        if image.width * 9 == image.height * 16:
+            # Achievement statistics and both mode labels on the MuMu lobby.
+            boxes = {"lobby": [(92,70,151,87), (580,341,649,365), (681,341,760,365)]}
+            refs = json.loads(Path(__file__).with_name("lobby.json").read_text(encoding="utf-8"))
+            frame = image.convert("L").resize((800,450))
+            return {"page": match(frame, boxes, refs)}
         if image.width * 9 != image.height * 20:
             return {"page": "unknown"}
         frame = image.convert("L").resize((800,360))
-    refs = json.loads(Path(__file__).with_name("anchors.json").read_text())
+    refs = json.loads(Path(__file__).with_name("anchors.json").read_text(encoding="utf-8"))
     page = match(frame, REGIONS, refs["page"])
     result = {"page": page}
     if page == "shop":

@@ -39,3 +39,13 @@ class PurchaseTest(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "成交待核实"):
             buy(phone, ["镜匠"])
         self.assertEqual(phone.act.call_count, 2)
+
+    @patch("play.snapshot")
+    def test_synthetic_purchase_replay(self, snapshot):
+        from play import Replay
+        confirm = (FOUR[0], ["源石溶剂", "", "确认购买", "摆渡人"], ["镜匠"])
+        after = ([2, 2, 1, None, None, 2, 1], ["源石溶剂", "", "", "摆渡人"], LABELS)
+        snapshot.side_effect = [FOUR, FOUR, confirm, after]
+        paths = ["first.png", "second.png", "confirm.png", "after.png"]
+        buy(Replay(paths), ["镜匠"], reserve=2)
+        self.assertEqual([c.args[0] for c in snapshot.call_args_list], paths)

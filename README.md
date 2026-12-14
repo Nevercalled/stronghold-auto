@@ -53,3 +53,59 @@ python3 play.py replay 镜匠 摆渡人 --reserve 3 --frames \
 replay 只打印模拟点击。前两帧为独立采集的商店，第三帧为确认页，第四帧为成交后商店。目标按参数顺序选择，预留 3 金币。本例预期选中第四格镜匠，扣除 2 金币，剩余 3 金币。回放核对已有画面，无法验证触控实际生效。
 
 shop_samples.json 的 five 和 empty 特征来自第一张截图，分别取自缩放到 800×360 后的金币区域和第三格。只在 OCR 缺失时使用。未识别的卡槽保持未知。回合、资金或布局变化时停止，成交核验失败时不重试。模板尚未跨主题验证。
+
+## Windows 离线 OCR
+
+使用 Python 3.12 和 Windows 简体中文 OCR 语言包。运行 `python -m pip install -r requirements-windows.txt` 后，用 `python src/win_ocr.py 图片路径` 检查识别结果。每行依次输出图片序号、归一化中心坐标 x 和 y、文本。坐标原点为左上角。
+
+`python shop_screen.py 图片路径` 会自动选择 Windows OCR。商店字段解析沿用 2400×1080 布局，其他分辨率只能做通用文字识别。实机购买前需单独验证金币、价格、卡名和确认页。
+
+## 离线开发与集中验收
+
+安装 Pillow 并准备 CMake、C++20 工具链后，在仓库根目录执行 `python offline_check.py`。脚本构建核心，运行 CTest 和 Python 测试，回放合成场景以及可选的 captures 截图，检查存在的外部缓存。不会启动 ADB、发送输入或下载图片。每次输出保存在 build/reports 下独立目录。
+
+- synthetic.jsonl 记录合成观测、建议动作、原因和从零开始的卡位。样例见 samples/rounds.json。每个文件表示一局，id 递增，revision 由调用方在切换商店时更新。ready_allowed 表示上游已经核验布阵和准备条件，时间预算以毫秒计。
+- captures.jsonl 只记录截图识别。没有可靠费用、时间、归属等证据时不推断购买。summary.json 列出待复核图片和字段。未提供截图时 captures 为 0。
+- 只运行单个场景可用 `python replay.py samples/rounds.json build/example.jsonl`，输出必须是新文件。页面跳转由输入提供，合成回放不代表真实通关。
+
+实机联调留到离线模块集成后集中进行。先核验只读页面与费用，再验证单步输入和中断恢复，最后按 docs/testing.md 分模式验收。尚未接入自动布阵、完整策略生成、重启恢复与跨端执行。
+
+### 阵容与经济回放
+
+`samples/strategy.json` 是固定商店的合成对照。批量检查会把三种偏好下的选择、成本、余额和输入预测写入报告目录的 strategy.json。单独运行可用 `python replay.py samples/strategy.json build/strategy-demo.jsonl`。
+
+plan.pool 表示可获取的干员，initial_owned 表示本局初始持有名单。auto 从 docs/lineups.md 三套伊比利亚候选中筛选可补齐且核心人数足够的阵容，按缺少人数最少锁定。没有可用阵容时回放报错。人数按原生归属去重，不推断实际激活。当前仅支持补缺，未处理同名进阶与替换。
+
+每帧须给出本人持有名单 owned、整备区空位 bench_free、维持现状的 baseline，以及候选的 forecast。legal 为真才参与比较。danger 越低越好，margin 越高越好，layers 按锁定核心逐项提供。预测来自用例，尚未接入战力估算。C++ 会过滤超出预留预算的候选，并与不购买比较。三种偏好为 clear、balanced、growth，帧内 preference 可覆盖默认配置。
+
+布阵回放用 `python replay.py samples/formation.json build/formation-demo.jsonl`。样例使用合成格位、部署容量及岗位需求，覆盖部署、换人、进阶、动作核验和准备。带 layouts 的场景单独验证布阵。综合场景 samples/integrated.json 用 integrated 配置依次回放购买、部署、换人、进阶、准备与结算。每次只允许一个待核验动作。批量检查输出 integrated.jsonl。场景中的棋盘和页面均来自合成观测。
+
+### 离线中断与续跑
+
+用 `python replay.py samples/integrated.json build/interrupted.jsonl --stop-after 3` 在付款确认处截断回放。用 `python replay.py samples/integrated.json build/resumed.jsonl --resume-from build/interrupted.jsonl` 校验已有观测与决策，再继续处理后续帧。新文件保留完整记录，控制台只统计新增决定。批量检查会自动运行这一用例。此功能重建离线决策状态，实机输入交付和恢复仍需单独接入。
+
+### 输入记录与恢复
+
+execution.py 提供输入发送接口和 SQLite 记录。调用方需要传入已核验画面、逻辑动作对应的坐标、有效时间及设备发送函数。发送前记录意图，发送后记录返回状态，再由决策状态机提供下一帧的核验结果。超时或进程中断会保留待核验记录，同一设备的后续输入被拒绝。若记录停在发送前状态，确认旧发送进程已退出后，才可根据新的画面证据恢复。自动运行入口尚未连接此模块，测试只使用模拟发送函数。
+
+`python capture_run.py samples/capture-purchase.json captures build/capture-purchase.jsonl --simulate-delivery build/capture-purchase.sqlite` 使用本机历史截图验证四卡位购买。清单只标注局号、归属、商店版本和回放时间预算，卡名、费用、确认位置和扣款均从截图读取。批量检查在截图齐全时自动执行。purchase_run.py 另提供逐帧执行接口，调用方提供观察流和发送函数，测试使用模拟发送。
+
+截图报告同时读取当前 1600×900 休整界面的剩余部署位。只在识别到商店和部署 HUD 后填值。部署位变化可辅助核验，具体干员、格位及朝向仍须单独确认。付款发出前记录预期余额和完整卡槽。超时后，可在同局、同回合、同商店版本下用两张新画面核对收据。
+
+### 首回合实拍回放
+
+`offline_check.py` 在截图齐全时生成 board-placements.json 和 capture-round.json。前者核对备战区、空格、缩放后的朝向选择及归位后的右向标记。后者按拍摄顺序核对购买、部署和进入战斗。最后一次购买只读出目标空槽和正确扣款，另一个卡位在 0 金币时无法确认，所以记录为部分证据。
+
+坐标和格位编号限定于当前 1600×900 沙漠棋盘的已标定位置。未知干员和朝向保留为空或未知。实拍回放只读截图，不触发游戏输入。
+
+`deployment_run.py` 提供两组已标定的拖动和朝向手势。拖动后先核对朝向界面中的干员和目标格，朝向手势发出后再核对备战区、格位、朝向与剩余部署位。两次输入独立写入 SQLite。准备开战要求两帧都确认指定格位和朝向，且金币为零。现有“开战前”实拍截图中的灰喉朝向读不出，正向准备测试使用合成补足的数据。所有执行测试通过模拟发送完成。
+
+### 首回合统一执行回放
+
+`simulate_round.py` 用同一条观测流和同一份 SQLite 输入记录串联购买、部署、朝向确认和准备。任一步骤未核验，后续步骤暂停。批量检查生成 round-execution.json，记录发送的模拟指令和合成帧编号。此用例混用历史截图与明确标注的补帧、未读卡槽和朝向补值，用来验证执行流程。纯实拍证据仍见 capture-round.json。自动运行入口尚未连接真实设备。
+
+### 整局离线执行与只读设备预览
+
+`simulate_match.py` 执行预设回合计划，等待战斗、联防或领袖阶段结束后再读取下一回合商店。过期商店画面会被忽略，跳过战斗、缺少回合计划或断线会暂停。批量检查始终运行六回合合成样例。历史截图齐全时，另运行由混合首回合和合成后续回合组成的样例，并生成两份独立报告。
+
+集中联调时，可用 `python device_preview.py --serial 设备序列号 --frames 3` 查看分辨率、采集耗时、商店和棋盘字段。这个入口只截图。画面缺少经过核验的局号、输入归属或阶段证据时，预览保留未知值，整局执行仍在离线环境验证。

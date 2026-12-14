@@ -1,0 +1,32 @@
+[
+  {
+    "unit": "角峰",
+    "bench_slot": "8",
+    "cell": "r2c2",
+    "facing": "east",
+    "before": "1797249531866888200.png",
+    "selection": "1797249541552515300.png",
+    "after": "1797249551634565300.png",
+    "expected": "verified"
+  },
+  {
+    "unit": "灰喉",
+    "bench_slot": "7",
+    "cell": "r3c1",
+    "facing": "east",
+    "before": "1797249551634565300.png",
+    "selection": "1797249561995853700.png",
+    "after": "1797249572191967400.png",
+    "expected": "verified"
+  },
+  {
+    "unit": "夏栎",
+    "bench_slot": "7",
+    "cell": "r3c1",
+    "facing": "east",
+    "before": "1797251683288770100.png",
+    "selection": "1797251694782147700.png",
+    "after": "1797251698383740700.png",
+    "expected": "occupied_cell"
+  }
+]

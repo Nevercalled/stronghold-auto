@@ -1,0 +1,304 @@
+{
+  "source": "synthetic",
+  "game": "multi-round-demo",
+  "config": {
+    "mode": "joint",
+    "budget_ms": 1000,
+    "reserve": 0
+  },
+  "core": [
+    "谢拉格",
+    "坚守"
+  ],
+  "requirements": {
+    "r2c2": [
+      "角峰",
+      "east"
+    ],
+    "r3c1": [
+      "灰喉",
+      "east"
+    ]
+  },
+  "plans": {
+    "2": [
+      {
+        "action": "ready",
+        "requirements": {
+          "r2c2": [
+            "角峰",
+            "east"
+          ],
+          "r3c1": [
+            "灰喉",
+            "east"
+          ]
+        }
+      }
+    ],
+    "3": [
+      {
+        "action": "ready",
+        "requirements": {
+          "r2c2": [
+            "角峰",
+            "east"
+          ],
+          "r3c1": [
+            "灰喉",
+            "east"
+          ]
+        }
+      }
+    ],
+    "4": [
+      {
+        "action": "ready",
+        "requirements": {
+          "r2c2": [
+            "角峰",
+            "east"
+          ],
+          "r3c1": [
+            "灰喉",
+            "east"
+          ]
+        }
+      }
+    ],
+    "5": [
+      {
+        "action": "ready",
+        "requirements": {
+          "r2c2": [
+            "角峰",
+            "east"
+          ],
+          "r3c1": [
+            "灰喉",
+            "east"
+          ]
+        }
+      }
+    ],
+    "6": [
+      {
+        "action": "ready",
+        "requirements": {
+          "r2c2": [
+            "角峰",
+            "east"
+          ],
+          "r3c1": [
+            "灰喉",
+            "east"
+          ]
+        }
+      }
+    ],
+    "1": [
+      {
+        "action": "ready",
+        "requirements": {
+          "r2c2": [
+            "角峰",
+            "east"
+          ],
+          "r3c1": [
+            "灰喉",
+            "east"
+          ]
+        }
+      }
+    ]
+  },
+  "frames": [
+    {
+      "round": 1,
+      "page": "shop",
+      "formation": "ready",
+      "gold": 0,
+      "replace_with_recorded": true
+    },
+    {
+      "round": 1,
+      "page": "shop",
+      "formation": "ready",
+      "gold": 0,
+      "replace_with_recorded": true
+    },
+    {
+      "round": 1,
+      "page": "battle",
+      "replace_with_recorded": true
+    },
+    {
+      "round": 1,
+      "page": "defense",
+      "own": false
+    },
+    {
+      "round": 1,
+      "page": "shop",
+      "formation": "ready",
+      "gold": 0
+    },
+    {
+      "round": 2,
+      "page": "shop",
+      "formation": "ready",
+      "gold": 0
+    },
+    {
+      "round": 2,
+      "page": "shop",
+      "formation": "ready",
+      "gold": 0
+    },
+    {
+      "round": 2,
+      "page": "ready"
+    },
+    {
+      "round": 2,
+      "page": "shop",
+      "formation": "ready",
+      "gold": 0
+    },
+    {
+      "round": 2,
+      "page": "battle"
+    },
+    {
+      "round": 3,
+      "page": "shop",
+      "formation": "ready",
+      "gold": 0
+    },
+    {
+      "round": 3,
+      "page": "shop",
+      "formation": "ready",
+      "gold": 0
+    },
+    {
+      "round": 3,
+      "page": "ready"
+    },
+    {
+      "round": 3,
+      "page": "shop",
+      "formation": "ready",
+      "gold": 0
+    },
+    {
+      "round": 3,
+      "page": "battle"
+    },
+    {
+      "round": 3,
+      "page": "defense"
+    },
+    {
+      "round": 4,
+      "page": "shop",
+      "formation": "ready",
+      "gold": 0
+    },
+    {
+      "round": 4,
+      "page": "shop",
+      "formation": "ready",
+      "gold": 0
+    },
+    {
+      "round": 4,
+      "page": "ready"
+    },
+    {
+      "round": 4,
+      "page": "shop",
+      "formation": "ready",
+      "gold": 0
+    },
+    {
+      "round": 4,
+      "page": "battle"
+    },
+    {
+      "round": 5,
+      "page": "shop",
+      "formation": "ready",
+      "gold": 0
+    },
+    {
+      "round": 5,
+      "page": "shop",
+      "formation": "ready",
+      "gold": 0
+    },
+    {
+      "round": 5,
+      "page": "ready"
+    },
+    {
+      "round": 5,
+      "page": "shop",
+      "formation": "ready",
+      "gold": 0
+    },
+    {
+      "round": 5,
+      "page": "boss"
+    },
+    {
+      "round": 6,
+      "page": "shop",
+      "formation": "ready",
+      "gold": 0
+    },
+    {
+      "round": 6,
+      "page": "shop",
+      "formation": "ready",
+      "gold": 0
+    },
+    {
+      "round": 6,
+      "page": "ready"
+    },
+    {
+      "round": 6,
+      "page": "shop",
+      "formation": "ready",
+      "gold": 0
+    },
+    {
+      "round": 6,
+      "page": "boss"
+    },
+    {
+      "round": 6,
+      "page": "settlement",
+      "result_frame": {
+        "result": {
+          "outcome": "win",
+          "covenants": {
+            "谢拉格": {
+              "active": true,
+              "layers": 999
+            },
+            "坚守": {
+              "active": true,
+              "layers": 1002
+            }
+          }
+        }
+      }
+    },
+    {
+      "round": 6,
+      "page": "settlement"
+    }
+  ]
+}

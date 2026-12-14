@@ -1,0 +1,370 @@
+{
+  "source": "synthetic",
+  "config": {
+    "mode": "joint",
+    "targets": [
+      "甲"
+    ],
+    "budget_ms": 1500,
+    "reserve": 2
+  },
+  "frames": [
+    {
+      "game": "demo",
+      "own": true,
+      "round": 1,
+      "revision": 0,
+      "remaining_ms": 6000,
+      "id": 1,
+      "page": "lobby"
+    },
+    {
+      "game": "demo",
+      "own": true,
+      "round": 1,
+      "revision": 0,
+      "remaining_ms": 6000,
+      "id": 2,
+      "page": "room"
+    },
+    {
+      "game": "demo",
+      "own": true,
+      "round": 1,
+      "revision": 0,
+      "remaining_ms": 6000,
+      "id": 3,
+      "page": "squad"
+    },
+    {
+      "game": "demo",
+      "own": true,
+      "round": 1,
+      "revision": 0,
+      "remaining_ms": 6000,
+      "id": 4,
+      "page": "shop",
+      "gold": 5,
+      "slots": [
+        {
+          "name": "甲",
+          "cost": 2
+        },
+        "empty",
+        "empty",
+        "empty"
+      ]
+    },
+    {
+      "game": "demo",
+      "own": true,
+      "round": 1,
+      "revision": 0,
+      "remaining_ms": 6000,
+      "id": 5,
+      "page": "shop",
+      "gold": 5,
+      "slots": [
+        {
+          "name": "甲",
+          "cost": 2
+        },
+        "empty",
+        "empty",
+        "empty"
+      ]
+    },
+    {
+      "game": "demo",
+      "own": true,
+      "round": 1,
+      "revision": 0,
+      "remaining_ms": 6000,
+      "id": 6,
+      "page": "detail",
+      "gold": 5,
+      "detail": {
+        "slot": 0,
+        "name": "甲",
+        "cost": 2
+      }
+    },
+    {
+      "game": "demo",
+      "own": true,
+      "round": 1,
+      "revision": 0,
+      "remaining_ms": 6000,
+      "id": 7,
+      "page": "shop",
+      "gold": 3,
+      "slots": [
+        "empty",
+        "empty",
+        "empty",
+        "empty"
+      ],
+      "ready_allowed": true
+    },
+    {
+      "game": "demo",
+      "own": true,
+      "round": 1,
+      "revision": 0,
+      "remaining_ms": 6000,
+      "id": 8,
+      "page": "shop",
+      "gold": 3,
+      "slots": [
+        "empty",
+        "empty",
+        "empty",
+        "empty"
+      ],
+      "ready_allowed": true
+    },
+    {
+      "game": "demo",
+      "own": true,
+      "round": 1,
+      "revision": 0,
+      "remaining_ms": 6000,
+      "id": 9,
+      "page": "shop",
+      "gold": 3,
+      "slots": [
+        "empty",
+        "empty",
+        "empty",
+        "empty"
+      ],
+      "ready_allowed": true
+    },
+    {
+      "game": "demo",
+      "own": true,
+      "round": 1,
+      "revision": 0,
+      "remaining_ms": 6000,
+      "id": 10,
+      "page": "ready"
+    },
+    {
+      "game": "demo",
+      "own": true,
+      "round": 1,
+      "revision": 0,
+      "remaining_ms": 6000,
+      "id": 11,
+      "page": "battle"
+    },
+    {
+      "game": "demo",
+      "own": true,
+      "round": 1,
+      "revision": 0,
+      "remaining_ms": 6000,
+      "id": 12,
+      "page": "defense"
+    },
+    {
+      "game": "demo",
+      "own": true,
+      "round": 2,
+      "revision": 0,
+      "remaining_ms": 6000,
+      "id": 13,
+      "page": "shop",
+      "gold": 3,
+      "slots": [
+        "empty",
+        "empty",
+        "empty",
+        "empty"
+      ],
+      "ready_allowed": true
+    },
+    {
+      "game": "demo",
+      "own": true,
+      "round": 2,
+      "revision": 0,
+      "remaining_ms": 6000,
+      "id": 14,
+      "page": "shop",
+      "gold": 3,
+      "slots": [
+        "empty",
+        "empty",
+        "empty",
+        "empty"
+      ],
+      "ready_allowed": true
+    },
+    {
+      "game": "demo",
+      "own": true,
+      "round": 2,
+      "revision": 0,
+      "remaining_ms": 6000,
+      "id": 15,
+      "page": "battle"
+    },
+    {
+      "game": "demo",
+      "own": true,
+      "round": 3,
+      "revision": 0,
+      "remaining_ms": 6000,
+      "id": 16,
+      "page": "shop",
+      "gold": 3,
+      "slots": [
+        "empty",
+        "empty",
+        "empty",
+        "empty"
+      ],
+      "ready_allowed": true
+    },
+    {
+      "game": "demo",
+      "own": true,
+      "round": 3,
+      "revision": 0,
+      "remaining_ms": 6000,
+      "id": 17,
+      "page": "shop",
+      "gold": 3,
+      "slots": [
+        "empty",
+        "empty",
+        "empty",
+        "empty"
+      ],
+      "ready_allowed": true
+    },
+    {
+      "game": "demo",
+      "own": true,
+      "round": 3,
+      "revision": 0,
+      "remaining_ms": 6000,
+      "id": 18,
+      "page": "battle"
+    },
+    {
+      "game": "demo",
+      "own": true,
+      "round": 4,
+      "revision": 0,
+      "remaining_ms": 6000,
+      "id": 19,
+      "page": "shop",
+      "gold": 3,
+      "slots": [
+        "empty",
+        "empty",
+        "empty",
+        "empty"
+      ],
+      "ready_allowed": true
+    },
+    {
+      "game": "demo",
+      "own": true,
+      "round": 4,
+      "revision": 0,
+      "remaining_ms": 6000,
+      "id": 20,
+      "page": "shop",
+      "gold": 3,
+      "slots": [
+        "empty",
+        "empty",
+        "empty",
+        "empty"
+      ],
+      "ready_allowed": true
+    },
+    {
+      "game": "demo",
+      "own": true,
+      "round": 4,
+      "revision": 0,
+      "remaining_ms": 6000,
+      "id": 21,
+      "page": "battle"
+    },
+    {
+      "game": "demo",
+      "own": true,
+      "round": 5,
+      "revision": 0,
+      "remaining_ms": 6000,
+      "id": 22,
+      "page": "shop",
+      "gold": 3,
+      "slots": [
+        "empty",
+        "empty",
+        "empty",
+        "empty"
+      ],
+      "ready_allowed": true
+    },
+    {
+      "game": "demo",
+      "own": true,
+      "round": 5,
+      "revision": 0,
+      "remaining_ms": 6000,
+      "id": 23,
+      "page": "shop",
+      "gold": 3,
+      "slots": [
+        "empty",
+        "empty",
+        "empty",
+        "empty"
+      ],
+      "ready_allowed": true
+    },
+    {
+      "game": "demo",
+      "own": true,
+      "round": 5,
+      "revision": 0,
+      "remaining_ms": 6000,
+      "id": 24,
+      "page": "battle"
+    },
+    {
+      "game": "demo",
+      "own": true,
+      "round": 5,
+      "revision": 0,
+      "remaining_ms": 6000,
+      "id": 25,
+      "page": "boss"
+    },
+    {
+      "game": "demo",
+      "own": true,
+      "round": 5,
+      "revision": 0,
+      "remaining_ms": 6000,
+      "id": 26,
+      "page": "settlement"
+    },
+    {
+      "game": "demo",
+      "own": true,
+      "round": 5,
+      "revision": 0,
+      "remaining_ms": 6000,
+      "id": 27,
+      "page": "settlement"
+    }
+  ]
+}

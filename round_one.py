@@ -18,7 +18,7 @@ def read(path):
         result["page"] = "shop"
     if result["page"] != "shop":
         return result
-    refs = json.loads(Path(__file__).with_name("cards.json").read_text())
+    refs = json.loads(Path(__file__).with_name("cards.json").read_text(encoding="utf-8"))
     with Image.open(path) as img:
         frame = img.convert("L").resize((800, 360))
     result.pop("slot4", None)
@@ -103,7 +103,7 @@ def deploy(phone):
 def verify(path, label):
     with Image.open(path) as img:
         frame = img.convert("L").resize((800,360))
-    refs = json.loads(Path(__file__).with_name("cards.json").read_text())["board"]
+    refs = json.loads(Path(__file__).with_name("cards.json").read_text(encoding="utf-8"))["board"]
     for box, expected in refs[label]:
         actual = feature(frame, box)
         if sum(abs(a-b) for a,b in zip(actual, expected))/len(actual)>12:

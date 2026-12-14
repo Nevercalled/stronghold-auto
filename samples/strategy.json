@@ -1,0 +1,172 @@
+{
+  "source": "synthetic",
+  "config": {
+    "mode": "solo",
+    "budget_ms": 1200,
+    "reserve": 2,
+    "plan": {
+      "route": "auto",
+      "core": [
+        "伊比利亚",
+        "聚合"
+      ],
+      "pool": [
+        "蓝毒",
+        "瑰盐",
+        "海沫",
+        "旅骨",
+        "温蒂",
+        "流明",
+        "车尔尼",
+        "夜莺"
+      ],
+      "initial_owned": [
+        "旅骨",
+        "温蒂",
+        "流明",
+        "车尔尼",
+        "夜莺"
+      ]
+    }
+  },
+  "frames": [
+    {
+      "id": 1,
+      "game": "strategy-demo",
+      "own": true,
+      "page": "shop",
+      "round": 3,
+      "revision": 1,
+      "remaining_ms": 5500,
+      "bench_free": 1,
+      "owned": [
+        "旅骨",
+        "温蒂",
+        "流明",
+        "车尔尼",
+        "夜莺"
+      ],
+      "baseline": {
+        "legal": true,
+        "danger": 0,
+        "margin": 3,
+        "layers": {
+          "伊比利亚": 2,
+          "聚合": 2
+        }
+      },
+      "gold": 7,
+      "slots": [
+        {
+          "name": "蓝毒",
+          "cost": 3,
+          "forecast": {
+            "legal": true,
+            "danger": 0,
+            "margin": 8,
+            "layers": {
+              "伊比利亚": 3,
+              "聚合": 5
+            }
+          }
+        },
+        {
+          "name": "瑰盐",
+          "cost": 2,
+          "forecast": {
+            "legal": true,
+            "danger": 0,
+            "margin": 6,
+            "layers": {
+              "伊比利亚": 4,
+              "聚合": 6
+            }
+          }
+        },
+        {
+          "name": "海沫",
+          "cost": 4,
+          "forecast": {
+            "legal": true,
+            "danger": 0,
+            "margin": 4,
+            "layers": {
+              "伊比利亚": 8,
+              "聚合": 4
+            }
+          }
+        },
+        "empty"
+      ]
+    },
+    {
+      "id": 2,
+      "game": "strategy-demo",
+      "own": true,
+      "page": "shop",
+      "round": 3,
+      "revision": 1,
+      "remaining_ms": 5500,
+      "bench_free": 1,
+      "owned": [
+        "旅骨",
+        "温蒂",
+        "流明",
+        "车尔尼",
+        "夜莺"
+      ],
+      "baseline": {
+        "legal": true,
+        "danger": 0,
+        "margin": 3,
+        "layers": {
+          "伊比利亚": 2,
+          "聚合": 2
+        }
+      },
+      "gold": 7,
+      "slots": [
+        {
+          "name": "蓝毒",
+          "cost": 3,
+          "forecast": {
+            "legal": true,
+            "danger": 0,
+            "margin": 8,
+            "layers": {
+              "伊比利亚": 3,
+              "聚合": 5
+            }
+          }
+        },
+        {
+          "name": "瑰盐",
+          "cost": 2,
+          "forecast": {
+            "legal": true,
+            "danger": 0,
+            "margin": 6,
+            "layers": {
+              "伊比利亚": 4,
+              "聚合": 6
+            }
+          }
+        },
+        {
+          "name": "海沫",
+          "cost": 4,
+          "forecast": {
+            "legal": true,
+            "danger": 0,
+            "margin": 4,
+            "layers": {
+              "伊比利亚": 8,
+              "聚合": 4
+            }
+          }
+        },
+        "empty"
+      ]
+    }
+  ]
+}
