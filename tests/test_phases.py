@@ -53,3 +53,61 @@ class PhaseTests(unittest.TestCase):
         summary = summarize(frame, ["A", "B", "C"], "unresolved")
         self.assertEqual(summary["common_layers"], 0)
         self.assertEqual(summary["outcome"], "unknown")
+
+    def test_transferred_build_preserves_original_three_core_metrics(self):
+        from settlement import summarize
+
+        initial_core = ["原甲", "原乙", "原丙"]
+        frame = {"result": {"outcome": "win", "covenants": {
+            "原甲": {"active": True, "layers": 1200},
+            "原乙": {"active": False, "layers": 999},
+            "新核心": {"active": True, "layers": 1600},
+        }}}
+        summary = summarize(frame, initial_core, "settled")
+        self.assertEqual(summary["effective_layers"], {"原甲": 1200, "原乙": 0, "原丙": None})
+        self.assertEqual(summary["common_layers"], 0)
+
+    def test_stale_settlement_after_new_round(self):
+        result = self.play([dict(self.shop, page="battle"), dict(self.shop, round=2),
+                            dict(self.shop, page="settlement")])
+        self.assertEqual(result[-1], ("pause", "old_round"))
+
+    def test_recognized_phone_battle_prevents_reopening_the_same_shop(self):
+        from quick16 import observe
+
+        battle = ROOT / "build/live-ready-kaigaku/confirm-after-4.png"
+        if not battle.is_file():
+            self.skipTest("local 2400x1080 battle frame")
+        self.assertEqual(observe(battle)["page"], "battle")
+        result = self.play([self.shop, dict(self.shop, page=observe(battle)["page"]),
+                            self.shop, self.shop])
+        self.assertEqual(result[-2:], [("wait", "preparation_closed")] * 2)
+
+    def test_phone_round_two_requires_new_shop_evidence(self):
+        from device_preview import inspect_png
+
+        folders = ROOT / "build"
+        round_one_shop = ROOT / "captures/1797401531591656000.png"
+        battle_frame = folders / "live-ready-kaigaku/confirm-after-4.png"
+        new_shop_frames = [folders / f"live-round-two-transition/{n:04d}.png" for n in (1, 2)]
+        if not all(path.is_file() for path in [round_one_shop, battle_frame, *new_shop_frames]):
+            self.skipTest("local phone cross-round capture sequence")
+        observed = [inspect_png(path.read_bytes())
+                    for path in [round_one_shop, battle_frame, *new_shop_frames]]
+        self.assertEqual([frame["page"] for frame in observed], ["shop", "battle", "shop", "shop"])
+        self.assertEqual([frame["purchase"].get("gold") for frame in observed[2:]], ["7", "7"])
+
+        # Round and offers come from the reviewed shop screenshots. Revision and time are replay inputs.
+        old = dict(self.shop, round=1, gold=4,
+                   slots=[{"name": "盟约之币", "cost": 1}, {"name": "褐果", "cost": 2},
+                          {"name": "摆渡人", "cost": 2}, "empty"])
+        battle = dict(old, page=observed[1]["page"])
+        new = dict(old, round=2, gold=7,
+                   slots=[{"name": "坚守盾牌", "cost": 1}, {"name": "镜匠", "cost": 2},
+                          {"name": "褐果", "cost": 2}, {"name": "慕斯", "cost": 2}])
+        self.case["config"]["targets"] = ["镜匠", "褐果"]
+        self.assertEqual(self.play([old, battle, old, new, new]),
+                         [("wait", "first_frame"), ("wait", "battle"),
+                          ("wait", "preparation_closed"), ("wait", "first_frame"),
+                          ("select", "affordable")])
+        self.assertEqual(self.play([old, battle, new, old])[-1], ("pause", "old_round"))

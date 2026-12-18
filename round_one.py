@@ -1,4 +1,6 @@
 """Local first-round probe for the calibrated phone and shop."""
+from contextlib import contextmanager
+import sys
 import subprocess
 import time
 from pathlib import Path
@@ -42,31 +44,53 @@ def read(path):
     return result
 
 
+@contextmanager
+def measure(enabled, stage):
+    if not enabled:
+        yield
+        return
+    started = time.perf_counter()
+    try:
+        yield
+    finally:
+        elapsed = (time.perf_counter() - started) * 1000
+        print(f"timing {stage} {elapsed:.1f} ms", file=sys.stderr, flush=True)
+
+
 class Phone:
-    def __init__(self, serial):
+    def __init__(self, serial, *, timing=False, show_preview=True):
         self.adb = [adb_path(), "-s", serial]
+        self.timing = timing
+        self.show_preview = show_preview
 
     def check(self):
-        windows = subprocess.check_output(self.adb + ["shell","dumpsys","window"], timeout=5)
+        with measure(self.timing, "foreground"):
+            windows = subprocess.check_output(self.adb + ["shell","dumpsys","window"], timeout=5)
         if not any(b"mCurrentFocus=" in line and b"com.hypergryph.arknights/" in line
                    for line in windows.splitlines()):
             raise RuntimeError("游戏不在前台")
 
     def capture(self):
         self.check()
-        data = subprocess.check_output(self.adb + ["exec-out","screencap","-p"], timeout=10)
-        if png_size(data) != (2400,1080):
-            raise RuntimeError("未校准分辨率")
-        path = Path("captures") / f"{time.time_ns()}.png"
-        path.parent.mkdir(exist_ok=True)
-        path.write_bytes(data)
-        print(path, read(path), flush=True)
+        with measure(self.timing, "screencap_adb"):
+            data = subprocess.check_output(self.adb + ["exec-out","screencap","-p"], timeout=10)
+        with measure(self.timing, "validate_save_png"):
+            if png_size(data) != (2400,1080):
+                raise RuntimeError("未校准分辨率")
+            path = Path("captures") / f"{time.time_ns()}.png"
+            path.parent.mkdir(exist_ok=True)
+            path.write_bytes(data)
+        if self.show_preview:
+            with measure(self.timing, "legacy_preview"):
+                print(path, read(path), flush=True)
         return path
 
     def act(self, *args):
         self.check()
-        subprocess.run(self.adb + ["shell","input", *map(str,args)], check=True, timeout=5)
-        time.sleep(0.8)
+        with measure(self.timing, "input_adb"):
+            subprocess.run(self.adb + ["shell","input", *map(str,args)], check=True, timeout=5)
+        with measure(self.timing, "post_input_wait"):
+            time.sleep(0.8)
         return self.capture()
 
 

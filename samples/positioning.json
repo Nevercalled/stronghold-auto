@@ -1,0 +1,77 @@
+{
+  "source": "synthetic",
+  "config": {
+    "mode": "solo",
+    "budget_ms": 1200,
+    "layouts": {
+      "demo": {
+        "capacity": 3,
+        "allow_swap": true,
+        "needs": {
+          "main": {
+            "front": 1,
+            "damage": 1,
+            "block": 2
+          }
+        },
+        "heal_targets": [
+          "tank",
+          "carry"
+        ],
+        "cells": {
+          "gate": {
+            "terrain": "ground",
+            "facings": {
+              "east": [
+                "main"
+              ]
+            }
+          },
+          "back": {
+            "terrain": "high",
+            "facings": {
+              "east": [
+                "main"
+              ],
+              "west": [
+                "main"
+              ]
+            },
+            "front": {
+              "east": "gate",
+              "west": "side"
+            }
+          },
+          "side": {
+            "terrain": "high",
+            "facings": {
+              "east": [
+                "main"
+              ],
+              "west": []
+            }
+          }
+        },
+        "boss_heal_targets": [
+          "tank",
+          "boss-dps"
+        ]
+      }
+    }
+  },
+  "frames": [
+    {"id": 1, "game": "synthetic-position", "round": 1, "own": true, "page": "shop", "gold": 0, "remaining_ms": 6000, "ready_allowed": true, "board": {"units": [{"id": "tank", "role": "front", "cell": "gate", "facing": "east", "terrain": "ground", "form": "normal", "block": 2}, {"id": "carry", "role": "damage", "cell": "back", "facing": "east", "terrain": "high", "form": "normal"}, {"id": "medic", "role": "heal", "cell": "side", "facing": "west", "terrain": "high", "form": "normal", "heals": {"side": {"east": ["gate", "back"], "west": ["gate"]}}}, {"id": "boss-dps", "role": "damage", "cell": null, "facing": null, "terrain": "high", "form": "normal", "boss_priority": 5}], "revision": 1, "layout": "demo", "growth_pairs": [{"source": "carry", "target": "medic", "remaining": 1}]}},
+    {"id": 2, "game": "synthetic-position", "round": 1, "own": true, "page": "shop", "gold": 0, "remaining_ms": 6000, "ready_allowed": true, "board": {"units": [{"id": "tank", "role": "front", "cell": "gate", "facing": "east", "terrain": "ground", "form": "normal", "block": 2}, {"id": "carry", "role": "damage", "cell": "back", "facing": "east", "terrain": "high", "form": "normal"}, {"id": "medic", "role": "heal", "cell": "side", "facing": "west", "terrain": "high", "form": "normal", "heals": {"side": {"east": ["gate", "back"], "west": ["gate"]}}}, {"id": "boss-dps", "role": "damage", "cell": null, "facing": null, "terrain": "high", "form": "normal", "boss_priority": 5}], "revision": 1, "layout": "demo", "growth_pairs": [{"source": "carry", "target": "medic", "remaining": 1}]}},
+    {"id": 3, "game": "synthetic-position", "round": 1, "own": true, "page": "shop", "gold": 0, "remaining_ms": 6000, "ready_allowed": true, "board": {"units": [{"id": "tank", "role": "front", "cell": "gate", "facing": "east", "terrain": "ground", "form": "normal", "block": 2}, {"id": "carry", "role": "damage", "cell": "back", "facing": "east", "terrain": "high", "form": "normal"}, {"id": "medic", "role": "heal", "cell": "side", "facing": "east", "terrain": "high", "form": "normal", "heals": {"side": {"east": ["gate", "back"], "west": ["gate"]}}}, {"id": "boss-dps", "role": "damage", "cell": null, "facing": null, "terrain": "high", "form": "normal", "boss_priority": 5}], "revision": 2, "layout": "demo", "growth_pairs": [{"source": "carry", "target": "medic", "remaining": 1}]}},
+    {"id": 4, "game": "synthetic-position", "round": 1, "own": true, "page": "shop", "gold": 0, "remaining_ms": 6000, "ready_allowed": true, "board": {"units": [{"id": "tank", "role": "front", "cell": "gate", "facing": "east", "terrain": "ground", "form": "normal", "block": 2}, {"id": "carry", "role": "damage", "cell": "back", "facing": "east", "terrain": "high", "form": "normal"}, {"id": "medic", "role": "heal", "cell": "side", "facing": "east", "terrain": "high", "form": "normal", "heals": {"side": {"east": ["gate", "back"], "west": ["gate"]}}}, {"id": "boss-dps", "role": "damage", "cell": null, "facing": null, "terrain": "high", "form": "normal", "boss_priority": 5}], "revision": 2, "layout": "demo", "growth_pairs": [{"source": "carry", "target": "medic", "remaining": 1}]}},
+    {"id": 5, "game": "synthetic-position", "round": 1, "own": true, "page": "shop", "gold": 0, "remaining_ms": 6000, "ready_allowed": true, "board": {"units": [{"id": "tank", "role": "front", "cell": "gate", "facing": "east", "terrain": "ground", "form": "normal", "block": 2}, {"id": "carry", "role": "damage", "cell": "back", "facing": "east", "terrain": "high", "form": "normal"}, {"id": "medic", "role": "heal", "cell": "side", "facing": "east", "terrain": "high", "form": "normal", "heals": {"side": {"east": ["gate", "back"], "west": ["gate"]}}}, {"id": "boss-dps", "role": "damage", "cell": null, "facing": null, "terrain": "high", "form": "normal", "boss_priority": 5}], "revision": 2, "layout": "demo", "growth_pairs": [{"source": "carry", "target": "medic", "remaining": 1}]}},
+    {"id": 6, "game": "synthetic-position", "round": 1, "own": true, "page": "shop", "gold": 0, "remaining_ms": 6000, "ready_allowed": true, "board": {"units": [{"id": "tank", "role": "front", "cell": "gate", "facing": "east", "terrain": "ground", "form": "normal", "block": 2}, {"id": "carry", "role": "damage", "cell": "back", "facing": "west", "terrain": "high", "form": "normal"}, {"id": "medic", "role": "heal", "cell": "side", "facing": "east", "terrain": "high", "form": "normal", "heals": {"side": {"east": ["gate", "back"], "west": ["gate"]}}}, {"id": "boss-dps", "role": "damage", "cell": null, "facing": null, "terrain": "high", "form": "normal", "boss_priority": 5}], "revision": 3, "layout": "demo", "growth_pairs": [{"source": "carry", "target": "medic", "remaining": 1}]}},
+    {"id": 7, "game": "synthetic-position", "round": 1, "own": true, "page": "shop", "gold": 0, "remaining_ms": 6000, "ready_allowed": true, "board": {"units": [{"id": "tank", "role": "front", "cell": "gate", "facing": "east", "terrain": "ground", "form": "normal", "block": 2}, {"id": "carry", "role": "damage", "cell": "back", "facing": "west", "terrain": "high", "form": "normal"}, {"id": "medic", "role": "heal", "cell": "side", "facing": "east", "terrain": "high", "form": "normal", "heals": {"side": {"east": ["gate", "back"], "west": ["gate"]}}}, {"id": "boss-dps", "role": "damage", "cell": null, "facing": null, "terrain": "high", "form": "normal", "boss_priority": 5}], "revision": 3, "layout": "demo", "growth_pairs": [{"source": "carry", "target": "medic", "remaining": 1}]}},
+    {"id": 8, "game": "synthetic-position", "round": 1, "own": true, "page": "shop", "gold": 0, "remaining_ms": 6000, "ready_allowed": true, "board": {"units": [{"id": "tank", "role": "front", "cell": "gate", "facing": "east", "terrain": "ground", "form": "normal", "block": 2}, {"id": "carry", "role": "damage", "cell": "back", "facing": "west", "terrain": "high", "form": "normal"}, {"id": "medic", "role": "heal", "cell": "side", "facing": "east", "terrain": "high", "form": "normal", "heals": {"side": {"east": ["gate", "back"], "west": ["gate"]}}}, {"id": "boss-dps", "role": "damage", "cell": null, "facing": null, "terrain": "high", "form": "normal", "boss_priority": 5}], "revision": 3, "layout": "demo", "growth_pairs": [{"source": "carry", "target": "medic", "remaining": 1}]}},
+    {"id": 9, "game": "synthetic-position", "round": 2, "own": true, "page": "shop", "gold": 0, "remaining_ms": 6000, "ready_allowed": true, "board": {"units": [{"id": "tank", "role": "front", "cell": "gate", "facing": "east", "terrain": "ground", "form": "normal", "block": 2}, {"id": "carry", "role": "damage", "cell": "back", "facing": "west", "terrain": "high", "form": "normal"}, {"id": "medic", "role": "heal", "cell": "side", "facing": "east", "terrain": "high", "form": "normal", "heals": {"side": {"east": ["gate", "back"], "west": ["gate"]}}}, {"id": "boss-dps", "role": "damage", "cell": null, "facing": null, "terrain": "high", "form": "normal", "boss_priority": 5}], "revision": 4, "layout": "demo", "growth_pairs": [{"source": "carry", "target": "medic", "remaining": 1}], "boss": true}},
+    {"id": 10, "game": "synthetic-position", "round": 2, "own": true, "page": "shop", "gold": 0, "remaining_ms": 6000, "ready_allowed": true, "board": {"units": [{"id": "tank", "role": "front", "cell": "gate", "facing": "east", "terrain": "ground", "form": "normal", "block": 2}, {"id": "carry", "role": "damage", "cell": "back", "facing": "west", "terrain": "high", "form": "normal"}, {"id": "medic", "role": "heal", "cell": "side", "facing": "east", "terrain": "high", "form": "normal", "heals": {"side": {"east": ["gate", "back"], "west": ["gate"]}}}, {"id": "boss-dps", "role": "damage", "cell": null, "facing": null, "terrain": "high", "form": "normal", "boss_priority": 5}], "revision": 4, "layout": "demo", "growth_pairs": [{"source": "carry", "target": "medic", "remaining": 1}], "boss": true}},
+    {"id": 11, "game": "synthetic-position", "round": 2, "own": true, "page": "shop", "gold": 0, "remaining_ms": 6000, "ready_allowed": true, "board": {"units": [{"id": "tank", "role": "front", "cell": "gate", "facing": "east", "terrain": "ground", "form": "normal", "block": 2}, {"id": "carry", "role": "damage", "cell": null, "facing": null, "terrain": "high", "form": "normal"}, {"id": "medic", "role": "heal", "cell": "side", "facing": "east", "terrain": "high", "form": "normal", "heals": {"side": {"east": ["gate", "back"], "west": ["gate"]}}}, {"id": "boss-dps", "role": "damage", "cell": "back", "facing": "east", "terrain": "high", "form": "normal", "boss_priority": 5}], "revision": 5, "layout": "demo", "growth_pairs": [{"source": "carry", "target": "medic", "remaining": 1}], "boss": true}},
+    {"id": 12, "game": "synthetic-position", "round": 2, "own": true, "page": "shop", "gold": 0, "remaining_ms": 6000, "ready_allowed": true, "board": {"units": [{"id": "tank", "role": "front", "cell": "gate", "facing": "east", "terrain": "ground", "form": "normal", "block": 2}, {"id": "carry", "role": "damage", "cell": null, "facing": null, "terrain": "high", "form": "normal"}, {"id": "medic", "role": "heal", "cell": "side", "facing": "east", "terrain": "high", "form": "normal", "heals": {"side": {"east": ["gate", "back"], "west": ["gate"]}}}, {"id": "boss-dps", "role": "damage", "cell": "back", "facing": "east", "terrain": "high", "form": "normal", "boss_priority": 5}], "revision": 5, "layout": "demo", "growth_pairs": [{"source": "carry", "target": "medic", "remaining": 1}], "boss": true}},
+    {"id": 13, "game": "synthetic-position", "round": 2, "own": true, "page": "shop", "gold": 0, "remaining_ms": 6000, "ready_allowed": true, "board": {"units": [{"id": "tank", "role": "front", "cell": "gate", "facing": "east", "terrain": "ground", "form": "normal", "block": 2}, {"id": "carry", "role": "damage", "cell": null, "facing": null, "terrain": "high", "form": "normal"}, {"id": "medic", "role": "heal", "cell": "side", "facing": "east", "terrain": "high", "form": "normal", "heals": {"side": {"east": ["gate", "back"], "west": ["gate"]}}}, {"id": "boss-dps", "role": "damage", "cell": "back", "facing": "east", "terrain": "high", "form": "normal", "boss_priority": 5}], "revision": 5, "layout": "demo", "growth_pairs": [{"source": "carry", "target": "medic", "remaining": 1}], "boss": true}}
+  ]
+}

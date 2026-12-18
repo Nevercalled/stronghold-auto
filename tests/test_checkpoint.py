@@ -30,6 +30,16 @@ class CheckpointTest(unittest.TestCase):
                     self.assertEqual(new[0]["action"], next_action)
                     self.assertEqual(saved + new, reference)
 
+    def test_resumed_swap_waits_for_new_formation_without_reissuing(self):
+        reference = list(replay(self.case))
+        limit = next(i for i, event in enumerate(reference, 1) if event["action"] == "swap")
+        frames = self.case["frames"]
+        frames[limit]["board"]["units"] = frames[limit-1]["board"]["units"]
+        resumed = replay_prefix(self.case, replay(self.case), reference[:limit])
+        self.assertEqual([(e["action"], e["reason"]) for e in resumed[:2]],
+                         [("wait", "formation_resample"), ("verified", "formation_verified")])
+        self.assertNotIn("swap", [e["action"] for e in resumed])
+
     def test_changed_history_or_config_rejected(self):
         full = list(replay(self.case))
         with TemporaryDirectory() as folder:

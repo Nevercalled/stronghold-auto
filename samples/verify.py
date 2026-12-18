@@ -10,6 +10,8 @@ from PIL import Image
 root = Path(__file__).resolve().parent.parent
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--only", choices=("frames", "external"))
+parser.add_argument("--allow-missing-external", action="store_true",
+                    help="report uncached external images while still checking all present files")
 args = parser.parse_args()
 seen = set()
 counts = Counter()
@@ -24,6 +26,9 @@ for manifest in ([args.only] if args.only else ("frames", "external")):
                     counts["unverified"] += 1
                     continue
                 path = root / "build/research/external" / row["file"]
+                if args.allow_missing_external and not path.exists():
+                    counts["missing_external"] += 1
+                    continue
                 raw = path.read_bytes()
                 actual = hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()
                 expected = row["git_blob"]

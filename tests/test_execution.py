@@ -98,3 +98,13 @@ class ExecutionTest(unittest.TestCase):
         self.assertEqual(send.call_count, 6)
         self.assertEqual(verified, 6)
         self.assertIsNone(self.ledger.pending("device"))
+
+    def test_failed_next_record_rolls_back_previous_verification(self):
+        send = Mock()
+        self.ledger.dispatch("device", self.action, self.scene, send)
+        view = replace(self.scene, page="detail", frame=11)
+        command = replace(self.action, scene=view, action="confirm")
+        with self.assertRaises(TypeError):
+            self.ledger.dispatch("device", command, view, send, follows=10, receipt=object())
+        self.assertEqual(InputLedger(self.path).pending("device")["action"], "select")
+        send.assert_called_once()

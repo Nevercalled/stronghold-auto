@@ -82,6 +82,7 @@
       "remaining_ms": 6000,
       "id": 6,
       "page": "detail",
+      "slot_count": 4,
       "gold": 5,
       "detail": {
         "slot": 0,

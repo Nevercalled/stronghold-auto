@@ -12,6 +12,7 @@ int main() {
     CHECK(better(a,c,Preference::growth));
     Frame f{0,"game","joint",true,{"shop",1,0,{6,{Slot{"A",2}, Slot{"B",2},
         Slot{"C",3}, Slot{"D",2}}}},0,{"A",2},false,5000};
+    f.slot_count = 4;
     Session session;
     auto step = [&]() { ++f.id; return session.step(f, {"A"}, 2, 1000).action; };
     CHECK(step()=="wait");

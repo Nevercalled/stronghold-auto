@@ -64,11 +64,11 @@ def observe_board(path):
             "remaining": deployment_capacity(path, state)}
 
 
-def verify_deployment(before, selection, after, *, unit, bench_slot, cell, facing):
+def verify_deployment(before, selection, after, *, unit, bench_slot, cell, facing, layout=LAYOUT):
     """Check a placement into an empty cell with distinct before/after evidence."""
     if (before.get("phase") != "preparation" or selection.get("phase") != "direction"
             or after.get("phase") != "preparation"
-            or any(x.get("layout") != LAYOUT for x in (before, selection, after))):
+            or any(x.get("layout") != layout for x in (before, selection, after))):
         return "unknown"
     if selection["unit"] != unit or selection["cell"] != cell:
         return "wrong_target"

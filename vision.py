@@ -37,6 +37,18 @@ def match(frame, boxes, references):
     return best
 
 
+def read_phone_gold(path):
+    """Recognize the phone gold badge independently of the surrounding page."""
+    with Image.open(path) as image:
+        frame = image.convert("L").resize((800, 360))
+    anchors = json.loads(Path(__file__).with_name("anchors.json").read_text(encoding="utf-8"))
+    badge = [(737, 257, 751, 270), (767, 257, 778, 270)]
+    if match(frame, {"gold": badge}, {"gold": anchors["gold_badge"]}) != "gold":
+        return "unknown"
+    digits = anchors["gold"]
+    return match(frame, {key: [GOLD] for key in digits}, digits)
+
+
 def inspect(path):
     with Image.open(path) as image:
         if image.width * 9 == image.height * 16:
@@ -61,3 +73,42 @@ if __name__ == "__main__":
     import sys
     for path in sys.argv[1:]:
         print(path, inspect(path))
+
+
+def inspect_replay(path):
+    """Distinguish overlays in the phone archive without changing legacy probe labels."""
+    state = inspect(path)
+    with Image.open(path) as image:
+        if image.size != (2400, 1080) or state["page"] not in ("shop", "unknown"):
+            return state
+        frame = image.convert("L").resize((800, 360))
+    dialogs = json.loads(Path(__file__).with_name("phone_dialogs.json").read_text())
+    if match(frame, {"upgrade": [(341,330,366,343)]}, {"upgrade": [dialogs["upgrade"]]}) == "upgrade":
+        return {"page": "upgrade_confirm"}
+    reward = match(frame, {"reward": [(463,260,482,269), (544,260,563,269)]},
+                   {"reward": dialogs["reward"]}) == "reward"
+    cards = json.loads(Path(__file__).with_name("cards.json").read_text(encoding="utf8"))["cards"]
+    for x in range(311, 636, 81):
+        sample = feature(frame, (x,281,x+65,344))
+        if any(sum(abs(a-b) for a,b in zip(sample, ref)) / len(ref) < 5
+               for _, refs in cards for ref in refs.get("confirm", [])):
+            return {"page": "reward_confirm" if reward else "confirm"}
+    if reward:
+        return {"page": "reward"}
+    if state["page"] == "unknown":
+        pages = json.loads(Path(__file__).with_name("phone_pages.json").read_text())
+        boxes = {k: [b for b, _ in items] for k, items in pages.items()}
+        refs = {k: [v for _, v in items] for k, items in pages.items()}
+        page = match(frame, boxes, refs)
+        if page == "shop_joint":
+            gold = json.loads(Path(__file__).with_name("anchors.json").read_text())["gold"]
+            return {"page": "shop", "layout": "phone-joint-five",
+                    "gold": match(frame, {key: [GOLD] for key in gold}, gold)}
+        if page == "unknown" and "shop_joint" in pages and "battlefield" in pages:
+            # The shop can be collapsed or covered by a selected unit's detail panel.
+            anchors = [pages["shop_joint"][0], pages["battlefield"][0]]
+            if match(frame, {"preparation": [box for box, _ in anchors]},
+                     {"preparation": [ref for _, ref in anchors]}) == "preparation":
+                return {"page": "preparation"}
+        return {"page": "shop" if page.startswith("shop_") else page}
+    return state

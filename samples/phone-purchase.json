@@ -1,0 +1,30 @@
+{
+  "source": "annotated",
+  "config": {"mode": "solo", "targets": ["镜匠", "摆渡人"], "reserve": 3, "budget_ms": 1000},
+  "frames": [
+    {
+      "file": "1797230153909974000.png", "id": 58, "game": "phone-quick-r2",
+      "own": true, "round": 2, "revision": 1, "remaining_ms": 6000,
+      "layout": "phone20", "size": [2400, 1080], "page": "shop", "gold": 5,
+      "slots": ["empty", {"name": "源石溶剂", "cost": 1}, "empty", {"name": "镜匠", "cost": 2}, {"name": "摆渡人", "cost": 2}]
+    },
+    {
+      "file": "1797230672242530000.png", "id": 59, "game": "phone-quick-r2",
+      "own": true, "round": 2, "revision": 1, "remaining_ms": 6000,
+      "layout": "phone20", "size": [2400, 1080], "page": "shop", "gold": 5,
+      "slots": ["empty", {"name": "源石溶剂", "cost": 1}, "empty", {"name": "镜匠", "cost": 2}, {"name": "摆渡人", "cost": 2}]
+    },
+    {
+      "file": "1797230677968402000.png", "id": 60, "game": "phone-quick-r2",
+      "own": true, "round": 2, "revision": 1, "remaining_ms": 6000,
+      "layout": "phone20", "size": [2400, 1080], "page": "detail", "gold": 5,
+      "slot_count": 5, "detail": {"slot": 3, "name": "镜匠", "cost": 2}
+    },
+    {
+      "file": "1797230683102552000.png", "id": 61, "game": "phone-quick-r2",
+      "own": true, "round": 2, "revision": 1, "remaining_ms": 6000,
+      "layout": "phone20", "size": [2400, 1080], "page": "shop", "gold": 3,
+      "slots": ["empty", {"name": "源石溶剂", "cost": 1}, "empty", "empty", {"name": "摆渡人", "cost": 2}]
+    }
+  ]
+}

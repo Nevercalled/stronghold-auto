@@ -6,13 +6,13 @@ from pathlib import Path
 
 from PIL import Image
 
-from execution import Input, InputLedger, Scene
+from execution import InputLedger
+from purchase_run import CENTERS, deliver_purchase
 from quick16 import REF, classify, observe
 from replay import replay
 from vision import match
 
 TEMPLATES = json.loads(Path(__file__).with_name("purchase16.json").read_text(encoding="utf8"))
-CENTERS = (458, 660, 863, 1065, 1268)
 
 
 def match_box(frame, box, refs):
@@ -85,7 +85,6 @@ def capture_case(manifest, folder):
 
 def simulate_delivery(events, ledger_path):
     """Exercise physical coordinates and durable delivery without a device."""
-    from purchase_run import shop_point
     if ledger_path.exists():
         raise FileExistsError(ledger_path)
     # Reserve a new database before opening it, including for concurrent runs.
@@ -93,31 +92,15 @@ def simulate_delivery(events, ledger_path):
         pass
     ledger = InputLedger(ledger_path)
     device = "recorded-captures"
-    commands = []
+    delivered = []
 
     def send(serial, gesture, coords):
-        commands.append({"device": serial, "gesture": gesture, "coordinates": coords})
+        entry = ledger.pending(serial)
+        delivered.append({"device": serial, "gesture": gesture, "coordinates": coords,
+                          "action": entry["action"], "frame": entry["frame"]})
 
-    delivered = []
-    for event in events:
-        action = event["action"]
-        frame = event["observation"]
-        if action not in ("select", "confirm", "verified"):
-            continue
-        view = Scene(frame["game"], frame["id"], frame["round"], frame["page"],
-                     "quick16", (1600, 900), frame["own"])
-        pending = ledger.pending(device)
-        if action in ("confirm", "verified"):
-            if pending is None or not ledger.reconcile(device, pending["frame"], view, event["reason"]):
-                raise RuntimeError("recorded observation could not verify the pending input")
-        if action in ("select", "confirm"):
-            point = shop_point(frame, action, event["slot"])
-            command = Input(view, action, "tap", point, time.monotonic()+5)
-            status = ledger.dispatch(device, command, view, send)
-            if status != "sent":
-                raise RuntimeError(f"simulated input ended with {status}")
-            delivered.append({**commands[-1], "action": action, "frame": view.frame})
-    return {"inputs": delivered, "pending": ledger.pending(device)}
+    result = deliver_purchase(events, ledger, device, send, time.monotonic()+5)
+    return {**result, "inputs": delivered, "pending": ledger.pending(device)}
 
 
 def main():

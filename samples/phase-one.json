@@ -1,0 +1,39 @@
+[
+  {
+    "source": "synthetic",
+    "difficulty": "规程20",
+    "config": {"mode": "solo", "budget_ms": 1000},
+    "frames": [
+      {"id": 1, "game": "solo20", "own": true, "round": 14, "page": "boss"},
+      {"id": 2, "game": "solo20", "own": true, "round": 14, "page": "settlement", "result": {"outcome": "loss"}},
+      {"id": 3, "game": "solo20", "own": true, "round": 14, "page": "settlement", "result": {"outcome": "loss"}}
+    ],
+    "expected": {"actions": ["wait", "record", "wait"], "outcome": "loss", "common_layers": null}
+  },
+  {
+    "source": "synthetic",
+    "difficulty": "终极模拟",
+    "config": {
+      "mode": "joint", "budget_ms": 1000,
+      "plan": {
+        "route": "joint", "core": ["伊比利亚", "坚守", "聚合"],
+        "initial_owned": ["旅骨", "海沫", "蓝毒", "流明", "温蒂", "引星棘刺", "青枳", "夜莺"],
+        "pool": []
+      }
+    },
+    "frames": [
+      {"id": 1, "game": "joint-final", "own": true, "round": 13, "page": "battle"},
+      {"id": 2, "game": "joint-final", "own": true, "round": 13, "page": "defense"},
+      {"id": 3, "game": "joint-final", "own": false, "round": 14, "page": "shop", "gold": 99},
+      {"id": 4, "game": "joint-final", "own": true, "round": 14, "page": "boss"},
+      {"id": 5, "game": "joint-final", "own": false, "round": 14, "page": "settlement", "result": {"outcome": "loss"}},
+      {"id": 6, "game": "joint-final", "own": true, "round": 14, "page": "settlement",
+       "result": {"outcome": "win", "covenants": {
+         "伊比利亚": {"active": true, "layers": 1001},
+         "坚守": {"active": true, "layers": 327},
+         "聚合": {"active": true, "layers": 519}
+       }}}
+    ],
+    "expected": {"actions": ["wait", "wait", "wait", "wait", "wait", "record"], "outcome": "win", "common_layers": 327}
+  }
+]

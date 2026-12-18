@@ -72,6 +72,15 @@ class InputLedger:
                     evidence_frame INTEGER, error TEXT, receipt TEXT,
                     PRIMARY KEY (device, game, frame)
                 );
+                CREATE TABLE IF NOT EXISTS matches (
+                    device TEXT NOT NULL, game TEXT NOT NULL, plan TEXT NOT NULL,
+                    last_frame INTEGER NOT NULL DEFAULT -1, combat INTEGER NOT NULL DEFAULT 0,
+                    PRIMARY KEY (device, game)
+                );
+                CREATE TABLE IF NOT EXISTS settlements (
+                    device TEXT NOT NULL, game TEXT NOT NULL, summary TEXT NOT NULL,
+                    PRIMARY KEY (device, game)
+                );
                 CREATE UNIQUE INDEX IF NOT EXISTS one_pending_input
                 ON inputs(device) WHERE status IN ('started','sent','unknown');
             """)
@@ -83,13 +92,62 @@ class InputLedger:
     def _connect(self):
         return sqlite3.connect(self.path)
 
-    def dispatch(self, device, command, current, send, *, receipt=None):
+    def open_match(self, device, game, plan, resume):
+        """Bind the plan before input. Verified ledger rows are the durable step cursor."""
+        key = device, game
+        encoded = json.dumps(plan, sort_keys=True)
+        with closing(self._connect()) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            row = db.execute("SELECT plan,last_frame,combat FROM matches WHERE device=? AND game=?",
+                             key).fetchone()
+            history = db.execute("""
+                SELECT round,action FROM inputs WHERE device=? AND game=? AND status='verified'
+                ORDER BY frame
+            """, key).fetchall()
+            if row is None:
+                if resume or history:
+                    return "checkpoint_missing"
+                db.execute("INSERT INTO matches(device,game,plan) VALUES(?,?,?)", (*key, encoded))
+                return -1, 0, []
+            if not resume:
+                return "resume_required"
+            if row[0] != encoded:
+                return "plan_changed"
+            return row[1], row[2], history
+
+    def observe_match(self, device, scene, combat):
+        with closing(self._connect()) as db, db:
+            return db.execute("""
+                UPDATE matches SET last_frame=?,combat=max(combat,?)
+                WHERE device=? AND game=? AND last_frame<?
+            """, (scene.frame, scene.round if combat else 0, device, scene.game,
+                  scene.frame)).rowcount == 1
+
+    def settled(self, device, game):
+        with closing(self._connect()) as db:
+            return db.execute("SELECT 1 FROM settlements WHERE device=? AND game=?",
+                              (device, game)).fetchone() is not None
+
+    def record_settlement(self, device, game, summary):
+        with closing(self._connect()) as db, db:
+            result = db.execute("INSERT OR IGNORE INTO settlements VALUES(?, ?, ?)",
+                                (device, game, json.dumps(summary, ensure_ascii=False)))
+            return result.rowcount == 1
+
+    def dispatch(self, device, command, current, send, *, receipt=None,
+                 follows=None, sender_stopped=False):
         if not device:
             raise ValueError("missing device")
         command.validate(current)
         key = (device, current.game, current.frame)
         with closing(self._connect()) as db, db:
             db.execute("BEGIN IMMEDIATE")
+            if db.execute("SELECT 1 FROM settlements WHERE device=? AND game=?", key[:2]).fetchone():
+                raise ValueError("already settled")
+            if follows is not None:
+                reason = {"confirm": "same_offer", "deployment_face": "direction_selected"}[command.action]
+                if not self._reconcile(db, device, follows, current, reason, sender_stopped):
+                    return "unverified"
             consumed = db.execute("""
                 SELECT max(coalesce(evidence_frame, frame)) FROM inputs
                 WHERE device=? AND game=?
@@ -130,26 +188,30 @@ class InputLedger:
         Set sender_stopped only after confirming the previous sender has exited.
         """
         with closing(self._connect()) as db, db:
-            row = db.execute("""
-                SELECT round, layout, action, status FROM inputs
-                WHERE device=? AND game=? AND frame=? AND status IN ('started','sent','unknown')
-            """, (device, observed.game, source_frame)).fetchone()
-            if (not row or observed.own is not True or observed.frame <= source_frame
-                    or row[:2] != (observed.round, observed.layout)
-                    or VERIFY_REASON[row[2]] != reason
-                    or (row[3] == "started" and not sender_stopped)):
-                return False
-            expected = {
-                "direction_selected": {"direction"}, "same_offer": {"detail"}, "paid": {"shop"}, "formation_verified": {"shop"},
-                "ready": {"ready", "battle", "defense", "boss"},
-            }
-            if observed.page not in expected[reason]:
-                return False
-            result = db.execute("""
-                UPDATE inputs SET status='verified', evidence_frame=?
-                WHERE device=? AND game=? AND frame=? AND status IN ('started','sent','unknown')
-            """, (observed.frame, device, observed.game, source_frame))
-            return result.rowcount == 1
+            return self._reconcile(db, device, source_frame, observed, reason, sender_stopped)
+
+    @staticmethod
+    def _reconcile(db, device, source_frame, observed, reason, sender_stopped):
+        row = db.execute("""
+            SELECT round, layout, action, status FROM inputs
+            WHERE device=? AND game=? AND frame=? AND status IN ('started','sent','unknown')
+        """, (device, observed.game, source_frame)).fetchone()
+        if (not row or observed.own is not True or observed.frame <= source_frame
+                or row[:2] != (observed.round, observed.layout)
+                or VERIFY_REASON[row[2]] != reason
+                or (row[3] == "started" and not sender_stopped)):
+            return False
+        expected = {
+            "direction_selected": {"direction"}, "same_offer": {"detail"}, "paid": {"shop"}, "formation_verified": {"shop"},
+            "ready": {"ready", "battle", "defense", "boss"},
+        }
+        if observed.page not in expected[reason]:
+            return False
+        result = db.execute("""
+            UPDATE inputs SET status='verified', evidence_frame=?
+            WHERE device=? AND game=? AND frame=? AND status IN ('started','sent','unknown')
+        """, (observed.frame, device, observed.game, source_frame))
+        return result.rowcount == 1
 
     def pending(self, device):
         with closing(self._connect()) as db:

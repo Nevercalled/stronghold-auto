@@ -2,3 +2,4 @@
 /captures/
 __pycache__/
 /.venv/
+/web/node_modules/

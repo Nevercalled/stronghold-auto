@@ -32,3 +32,20 @@ class CombatRecognitionTest(unittest.TestCase):
         for path, label in zip(paths[3:], ["settlement_summary_fragment", "victory_banner_fragment"]):
             self.assertEqual(observe_combat(path, "region"), {"page": "unknown", "evidence": label})
             self.assertEqual(observe(path), {"page": "unknown"})
+
+    def test_phone_battle_hud_and_transitional_frames(self):
+        folder = Path("build/live-ready-kaigaku")
+        frames = [folder / f"confirm-after-{n}.png" for n in (1, 2, 4, 5)]
+        if not all(path.is_file() for path in frames):
+            self.skipTest("local 2400x1080 ready-to-battle captures")
+        self.assertEqual([observe(path)["page"] for path in frames],
+                         ["unknown", "unknown", "battle", "battle"])
+
+    def test_phone_shop_and_dialogs_are_not_battle(self):
+        folder = Path("captures")
+        frames = [folder / name for name in (
+            "1797230153909974000.png", "1797230677968402000.png",
+            "1797227288574693000.png")]
+        if not all(path.is_file() for path in frames):
+            self.skipTest("local 2400x1080 shop and dialog captures")
+        self.assertTrue(all(observe_combat(path)["page"] == "unknown" for path in frames))

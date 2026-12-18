@@ -1,0 +1,346 @@
+{
+  "source": "synthetic",
+  "config": {
+    "mode": "joint",
+    "budget_ms": 1200,
+    "reserve": 1,
+    "plan": {
+      "route": "open",
+      "core": [
+        "炎",
+        "聚合"
+      ],
+      "pool": [
+        "风絮",
+        "夕"
+      ],
+      "initial_owned": [
+        "年",
+        "拜松",
+        "令",
+        "瑰盐",
+        "流明"
+      ]
+    }
+  },
+  "frames": [
+    {
+      "game": "growth-demo",
+      "own": true,
+      "page": "shop",
+      "round": 3,
+      "revision": 1,
+      "remaining_ms": 6000,
+      "gold": 5,
+      "bench_free": 1,
+      "owned": [
+        "年",
+        "拜松",
+        "令",
+        "瑰盐",
+        "流明"
+      ],
+      "current_layers": {
+        "炎": 10,
+        "聚合": 1
+      },
+      "baseline": {
+        "legal": true,
+        "danger": 0,
+        "margin": 3,
+        "windows": [
+          {
+            "round": 3,
+            "phase": "rest_end",
+            "active": [
+              "炎",
+              "聚合"
+            ],
+            "sources": {},
+            "acquired": 7,
+            "deployed": [
+              "年",
+              "拜松",
+              "令",
+              "瑰盐",
+              "流明"
+            ]
+          },
+          {
+            "round": 3,
+            "phase": "defense"
+          }
+        ],
+        "final_active": [
+          "炎",
+          "聚合"
+        ],
+        "final_deployed": [
+          "年",
+          "拜松",
+          "令",
+          "瑰盐",
+          "流明"
+        ]
+      },
+      "slots": [
+        {
+          "name": "风絮",
+          "cost": 2,
+          "forecast": {
+            "legal": true,
+            "danger": 0,
+            "margin": 4,
+            "windows": [
+              {
+                "round": 3,
+                "phase": "rest_end",
+                "active": [
+                  "炎",
+                  "聚合"
+                ],
+                "sources": {
+                  "风絮": "精锐"
+                },
+                "acquired": 8,
+                "deployed": [
+                  "年",
+                  "拜松",
+                  "令",
+                  "瑰盐",
+                  "流明",
+                  "风絮"
+                ]
+              },
+              {
+                "round": 3,
+                "phase": "defense"
+              }
+            ],
+            "final_active": [
+              "炎",
+              "聚合"
+            ],
+            "final_deployed": [
+              "年",
+              "拜松",
+              "令",
+              "瑰盐",
+              "流明",
+              "风絮"
+            ]
+          }
+        },
+        {
+          "name": "夕",
+          "cost": 2,
+          "forecast": {
+            "legal": true,
+            "danger": 0,
+            "margin": 8,
+            "windows": [
+              {
+                "round": 3,
+                "phase": "rest_end",
+                "active": [
+                  "炎",
+                  "聚合"
+                ],
+                "sources": {
+                  "夕": "精锐"
+                },
+                "acquired": 8,
+                "deployed": [
+                  "年",
+                  "拜松",
+                  "令",
+                  "瑰盐",
+                  "流明",
+                  "夕"
+                ]
+              },
+              {
+                "round": 3,
+                "phase": "defense"
+              }
+            ],
+            "final_active": [
+              "炎",
+              "聚合"
+            ],
+            "final_deployed": [
+              "年",
+              "拜松",
+              "令",
+              "瑰盐",
+              "流明",
+              "夕"
+            ]
+          }
+        },
+        "empty",
+        "empty"
+      ],
+      "id": 1
+    },
+    {
+      "game": "growth-demo",
+      "own": true,
+      "page": "shop",
+      "round": 3,
+      "revision": 1,
+      "remaining_ms": 6000,
+      "gold": 5,
+      "bench_free": 1,
+      "owned": [
+        "年",
+        "拜松",
+        "令",
+        "瑰盐",
+        "流明"
+      ],
+      "current_layers": {
+        "炎": 10,
+        "聚合": 1
+      },
+      "baseline": {
+        "legal": true,
+        "danger": 0,
+        "margin": 3,
+        "windows": [
+          {
+            "round": 3,
+            "phase": "rest_end",
+            "active": [
+              "炎",
+              "聚合"
+            ],
+            "sources": {},
+            "acquired": 7,
+            "deployed": [
+              "年",
+              "拜松",
+              "令",
+              "瑰盐",
+              "流明"
+            ]
+          },
+          {
+            "round": 3,
+            "phase": "defense"
+          }
+        ],
+        "final_active": [
+          "炎",
+          "聚合"
+        ],
+        "final_deployed": [
+          "年",
+          "拜松",
+          "令",
+          "瑰盐",
+          "流明"
+        ]
+      },
+      "slots": [
+        {
+          "name": "风絮",
+          "cost": 2,
+          "forecast": {
+            "legal": true,
+            "danger": 0,
+            "margin": 4,
+            "windows": [
+              {
+                "round": 3,
+                "phase": "rest_end",
+                "active": [
+                  "炎",
+                  "聚合"
+                ],
+                "sources": {
+                  "风絮": "精锐"
+                },
+                "acquired": 8,
+                "deployed": [
+                  "年",
+                  "拜松",
+                  "令",
+                  "瑰盐",
+                  "流明",
+                  "风絮"
+                ]
+              },
+              {
+                "round": 3,
+                "phase": "defense"
+              }
+            ],
+            "final_active": [
+              "炎",
+              "聚合"
+            ],
+            "final_deployed": [
+              "年",
+              "拜松",
+              "令",
+              "瑰盐",
+              "流明",
+              "风絮"
+            ]
+          }
+        },
+        {
+          "name": "夕",
+          "cost": 2,
+          "forecast": {
+            "legal": true,
+            "danger": 0,
+            "margin": 8,
+            "windows": [
+              {
+                "round": 3,
+                "phase": "rest_end",
+                "active": [
+                  "炎",
+                  "聚合"
+                ],
+                "sources": {
+                  "夕": "精锐"
+                },
+                "acquired": 8,
+                "deployed": [
+                  "年",
+                  "拜松",
+                  "令",
+                  "瑰盐",
+                  "流明",
+                  "夕"
+                ]
+              },
+              {
+                "round": 3,
+                "phase": "defense"
+              }
+            ],
+            "final_active": [
+              "炎",
+              "聚合"
+            ],
+            "final_deployed": [
+              "年",
+              "拜松",
+              "令",
+              "瑰盐",
+              "流明",
+              "夕"
+            ]
+          }
+        },
+        "empty",
+        "empty"
+      ],
+      "id": 2
+    }
+  ]
+}

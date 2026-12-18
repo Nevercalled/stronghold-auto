@@ -1,0 +1,36 @@
+{
+  "source": "synthetic",
+  "cases": [
+    {
+      "name": "换夜莺补三聚合会断六伊比利亚",
+      "input": {
+        "route": "survival",
+        "deployed": ["蓝毒", "瑰盐", "海沫", "深靛", "温蒂", "流明", "车尔尼", "角峰"],
+        "bench": ["夜莺"], "outgoing": "深靛", "incoming": "夜莺", "checks": {}
+      },
+      "expected": "hold"
+    },
+    {
+      "name": "旅骨接替深靛且通过合成战力检查",
+      "input": {
+        "route": "survival",
+        "deployed": ["蓝毒", "瑰盐", "海沫", "深靛", "温蒂", "流明", "车尔尼", "夜莺"],
+        "bench": ["旅骨"], "outgoing": "深靛", "incoming": "旅骨",
+        "checks": {"legal": true, "frontline": true, "healing": true, "air": true,
+                   "wave_clear": true, "equipment": true, "leaks": 0, "boss_seconds": 45, "limit_seconds": 60}
+      },
+      "expected": "candidate"
+    },
+    {
+      "name": "精准阵容满员但未核实蓝毒治疗覆盖",
+      "input": {
+        "route": "ranged",
+        "deployed": ["蓝毒", "瑰盐", "海沫", "深靛", "流明", "棘刺", "空弦", "霍尔海雅"],
+        "bench": ["旅骨"], "outgoing": "深靛", "incoming": "旅骨",
+        "checks": {"legal": true, "frontline": true, "air": true, "wave_clear": true,
+                   "equipment": true, "leaks": 0, "boss_seconds": 45, "limit_seconds": 60}
+      },
+      "expected": "unknown"
+    }
+  ]
+}

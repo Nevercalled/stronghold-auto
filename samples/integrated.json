@@ -1,7 +1,7 @@
 {
   "source": "synthetic",
   "config": {
-    "mode": "solo",
+    "mode": "joint",
     "reserve": 2,
     "budget_ms": 1200,
     "layouts": {
@@ -108,6 +108,7 @@
       "round": 1,
       "own": true,
       "page": "detail",
+      "slot_count": 4,
       "gold": 7,
       "remaining_ms": 5000,
       "ready_allowed": true,

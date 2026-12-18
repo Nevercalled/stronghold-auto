@@ -1,8 +1,12 @@
 """Execute one calibrated deployment with separate drag and facing verification."""
+from __future__ import annotations
+
 from dataclasses import dataclass
+import json
 import time
 
 from board16 import LAYOUT, verify_deployment
+import board20
 from execution import Input, Scene
 
 # Recorded before/after camera positions for the two calibrated moves.
@@ -25,59 +29,132 @@ def consistent(current, original, last, deadline):
             and current.size == original.size and current.own is True and current.frame > last)
 
 
+def deployment_move(scene, target):
+    if scene.layout == LAYOUT and scene.size == (1600, 900):
+        moves = MOVES
+    elif scene.layout == board20.LAYOUT and scene.size == board20.SIZE:
+        moves = board20.MOVES
+    else:
+        return None
+    return moves.get((target["bench_slot"], target["cell"], target["facing"]))
+
+
+def can_deploy(frame, target):
+    scene, board = frame.scene, frame.board
+    return (scene.page == "shop" and scene.own is True
+            and deployment_move(scene, target) is not None
+            and board.get("phase") == "preparation" and board.get("layout") == scene.layout
+            and board.get("bench", {}).get(target["bench_slot"]) == target["unit"]
+            and board.get("cells", {}).get(target["cell"]) == "empty"
+            and bool(board.get("remaining")))
+
+
 def deploy_once(observations, target, ledger, device, send, deadline):
     """Drive calibrated inputs using fresh observations and a supplied transport."""
     if ledger.pending(device):
         return "reconciliation_required"
-    moves = MOVES.get((target["bench_slot"], target["cell"], target["facing"]))
-    if moves is None:
-        return "unmapped"
     observations = iter(observations)
     first = next(observations, None)
     if first is None:
         return "observations_exhausted"
     before, start = first.board, first.scene
-    if (start.page != "shop" or start.size != (1600, 900) or start.layout != LAYOUT or start.own is not True
-            or before.get("phase") != "preparation" or before.get("layout") != LAYOUT
-            or before["bench"].get(target["bench_slot"]) != target["unit"]
-            or before["cells"].get(target["cell"]) != "empty"
-            or not before["remaining"] or time.monotonic() >= deadline):
+    moves = deployment_move(start, target)
+    if moves is None:
+        return "unmapped"
+    if not can_deploy(first, target) or time.monotonic() >= deadline:
         return "invalid_preparation"
 
     drag = Input(start, "deployment_drag", "swipe", moves[0], deadline)
-    status = ledger.dispatch(device, drag, start, send, receipt=target)
+    receipt = {"target": target, "before": before}
+    status = ledger.dispatch(device, drag, start, send, receipt=receipt)
     if status != "sent":
         return status
 
+    return _finish_deployment(observations, receipt, start, ledger, device, send, deadline)
+
+
+def _finish_deployment(observations, receipt, start, ledger, device, send, deadline,
+                       *, recovering=False, sender_stopped=False):
+    before, target = receipt["before"], receipt["target"]
+    moves = deployment_move(start, target)
+    if moves is None:
+        return "unmapped"
     last = start.frame
-    direction = None
+    matches = 0
+    direction = receipt.get("direction")
+    source = start.frame
     for frame in observations:
         scene, board = frame.scene, frame.board
         if not consistent(scene, start, last, deadline):
             return "context_changed"
         last = scene.frame
-        if scene.page in ("stop", "disconnected", "permission_lost", "battle", "settlement"):
+        if scene.page in ("stop", "disconnected", "permission_lost", "battle", "defense", "boss", "ready", "settlement"):
             return "interrupted"
         if direction is None:
-            if board.get("phase") != "direction":
+            if not recovering and board.get("phase") != "direction":
                 continue
-            if (scene.page != "direction" or board.get("layout") != LAYOUT
+            if (scene.page != "direction" or board.get("phase") != "direction"
+                    or board.get("layout") != start.layout
                     or board.get("unit") != target["unit"] or board.get("cell") != target["cell"]):
                 return "wrong_target"
-            if not ledger.reconcile(device, start.frame, scene, "direction_selected"):
-                return "unverified"
+            matches += 1
+            if recovering and matches < 2:
+                continue
             face = Input(scene, "deployment_face", "swipe", moves[1], deadline)
-            status = ledger.dispatch(device, face, scene, send, receipt=target)
+            status = ledger.dispatch(device, face, scene, send, follows=start.frame,
+                                     sender_stopped=sender_stopped, receipt=dict(receipt, direction=board))
             if status != "sent":
                 return status
-            direction = frame
+            direction, source = board, scene.frame
+            recovering = False
         elif scene.page == "shop":
-            result = verify_deployment(before, direction.board, board, **target)
+            if any(key not in board for key in ("remaining", "bench", "cells", "facings")):
+                return "unverified"
+            result = verify_deployment(before, direction, board, **target, layout=start.layout)
             if result == "verified":
-                return ("verified" if ledger.reconcile(device, direction.scene.frame, scene,
-                                                        "formation_verified") else "unverified")
+                matches += 1
+                if recovering and matches < 2:
+                    continue
+                return ("verified" if ledger.reconcile(device, source, scene, "formation_verified",
+                                                        sender_stopped=sender_stopped) else "unverified")
+            if recovering:
+                return "unverified"
+        elif recovering:
+            return "interrupted"
     return "observations_exhausted"
 
+
+def recover_board(observations, ledger, device, send, deadline, *, sender_stopped=False):
+    """Reconcile a pending board input. Only an outstanding facing may be sent."""
+    pending = ledger.pending(device)
+    if not pending or not pending["receipt"] or pending["layout"] not in (LAYOUT, board20.LAYOUT):
+        return "unverified"
+    receipt = json.loads(pending["receipt"])
+    layout = pending["layout"]
+    size = board20.SIZE if layout == board20.LAYOUT else (1600, 900)
+    start = Scene(pending["game"], pending["frame"], pending["round"], "shop", layout, size, True)
+    action = pending["action"]
+    if action in ("deployment_drag", "deployment_face"):
+        if not {"target", "before"} <= receipt.keys():
+            return "unverified"
+        if (action == "deployment_face") != ("direction" in receipt):
+            return "unverified"
+        return _finish_deployment(observations, receipt, start, ledger, device, send, deadline,
+                                  recovering=True, sender_stopped=sender_stopped)
+    if layout != LAYOUT or action != "ready" or not receipt.get("formation"):
+        return "unverified"
+    last = start.frame
+    for frame in observations:
+        scene = frame.scene
+        if not consistent(scene, start, last, deadline):
+            return "context_changed"
+        if scene.page not in ("ready", "battle", "boss", "defense"):
+            return "interrupted"
+        if last != start.frame:
+            return ("verified" if ledger.reconcile(device, start.frame, scene, "ready",
+                                                    sender_stopped=sender_stopped) else "unverified")
+        last = scene.frame
+    return "observations_exhausted"
 
 
 def prepare_once(observations, requirements, ledger, device, send, deadline):
@@ -105,11 +182,11 @@ def prepare_once(observations, requirements, ledger, device, send, deadline):
         if submitted:
             if scene.page == "ready_warning":
                 return "funds_warning"
-            if scene.page in ("ready", "battle", "boss"):
+            if scene.page in ("ready", "battle", "boss", "defense"):
                 return ("verified" if ledger.reconcile(device, submitted.frame, scene, "ready")
                         else "unverified")
             continue
-        if scene.page in ("ready", "battle", "boss"):
+        if scene.page in ("ready", "battle", "boss", "defense"):
             return "already_started"
         if (scene.page != "shop" or scene.layout != LAYOUT or scene.size != (1600, 900)
                 or board.get("phase") != "preparation" or frame.gold != 0):
