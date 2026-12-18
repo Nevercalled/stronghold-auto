@@ -106,7 +106,7 @@ def inspect_replay(path):
                     "gold": match(frame, {key: [GOLD] for key in gold}, gold)}
         if page == "unknown" and "shop_joint" in pages and "battlefield" in pages:
             # The shop can be collapsed or covered by a selected unit's detail panel.
-            anchors = [pages["shop_joint"][0], pages["battlefield"][0]]
+            anchors = [pages["shop_joint"][0], pages["shop_joint"][-1], pages["battlefield"][0]]
             if match(frame, {"preparation": [box for box, _ in anchors]},
                      {"preparation": [ref for _, ref in anchors]}) == "preparation":
                 return {"page": "preparation"}
